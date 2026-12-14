@@ -277,9 +277,9 @@ textarea.field-input{resize:vertical;min-height:60px;font-size:12px;line-height:
             <div class="field"><label class="field-label">Dilución: mg</label><input type="number" class="field-input" id="r-mida-mg" value="120" oninput="recalcReg()"><span class="field-hint">mg totales en solución</span></div>
             <div class="field"><label class="field-label">en ml</label><input type="number" class="field-input" id="r-mida-ml" value="100" oninput="recalcReg()"><span class="field-hint">volumen total</span></div>
             <div class="field"><label class="field-label">Velocidad (ml/h)</label><input type="number" class="field-input" id="r-mida-mlh" step="0.1" oninput="recalcReg()"></div>
-            <div class="field"><label class="field-label">Horas activo</label><input type="number" class="field-input" id="r-mida-h" oninput="recalcReg()"><span class="field-hint">total acumulado</span></div>
-            <div class="field"><label class="field-label">RASS observado</label><select class="field-input" id="r-rass"><option value="1">+1 Ansioso</option><option value="0">0 Alerta</option><option value="-1">-1 Somnoliento</option><option value="-2" selected>-2 Sed. leve</option><option value="-3">-3 Sed. moderada</option><option value="-4">-4 Sed. profunda</option><option value="-5">-5 No despertable</option></select><span class="field-hint">Concentración sérica de mida no predice el RASS → monitoreo farmacodinámico indispensable [ref 44]</span></div>
-            <div class="field"><label class="field-label">RASS objetivo</label><select class="field-input" id="r-rass-obj"><option value="0">0 Alerta</option><option value="-1">-1 Somnoliento</option><option value="-2" selected>-2 Sed. leve</option><option value="-3">-3 Sed. moderada</option></select></div>
+            <div class="field"><label class="field-label">Horas desde el registro anterior</label><input type="number" min="0" step="0.5" class="field-input" id="r-mida-h" oninput="recalcReg()"><span class="field-hint" id="r-mida-h-hint">Horas con la infusión activa. La app suma sola el acumulado.</span></div>
+            <div class="field"><label class="field-label">RASS observado</label><select class="field-input" id="r-rass" onchange="recalcReg()"><option value="">— Sin dato —</option><option value="4">+4 Combativo</option><option value="3">+3 Muy agitado</option><option value="2">+2 Agitado</option><option value="1">+1 Ansioso</option><option value="0">0 Alerta</option><option value="-1">-1 Somnoliento</option><option value="-2">-2 Sed. leve</option><option value="-3">-3 Sed. moderada</option><option value="-4">-4 Sed. profunda</option><option value="-5">-5 No despertable</option></select><span class="field-hint">Concentración sérica de mida no predice el RASS → monitoreo farmacodinámico indispensable [ref 44]</span></div>
+            <div class="field"><label class="field-label">RASS objetivo</label><select class="field-input" id="r-rass-obj" onchange="recalcReg()"><option value="">— Sin dato —</option><option value="0">0 Alerta</option><option value="-1">-1 Somnoliento</option><option value="-2">-2 Sed. leve</option><option value="-3">-3 Sed. moderada</option></select></div>
           </div>
 
           <!-- Weaning collapsible -->
@@ -309,10 +309,10 @@ textarea.field-input{resize:vertical;min-height:60px;font-size:12px;line-height:
             <div class="field"><label class="field-label">Albúmina (g/dL)</label><input type="number" class="field-input" id="r-alb" step="0.1" oninput="validateField(this,'r-alb');recalcReg()"><span class="field-warn" id="warn-r-alb"></span></div>
             <div class="field"><label class="field-label">PCR (mg/dL)</label><input type="number" class="field-input" id="r-pcr" step="0.1" oninput="validateField(this,'r-pcr');recalcReg()"><span class="field-hint">Normal &lt;0.5 · Elevada &gt;1 · Muy elevada &gt;10 · Surrogate AAG [ref 1,4,30]</span><span class="field-warn" id="warn-r-pcr"></span></div>
             <div class="field"><label class="field-label">Creatinina (mg/dL)</label><input type="number" class="field-input" id="r-creat" step="0.1" oninput="validateField(this,'r-creat');recalcReg()"><span class="field-hint">α-OH-midazolam se acumula si eGFR&lt;30 [ref 8]</span><span class="field-warn" id="warn-r-creat"></span></div>
-            <div class="field"><label class="field-label">Injuria Renal Aguda</label><select class="field-input" id="r-aki" onchange="recalcReg()"><option value="no">Sin AKI</option><option value="kdigo1">KDIGO 1 — Cr ×1.5-1.9 ó +0.3</option><option value="kdigo2">KDIGO 2 — Cr ×2.0-2.9</option><option value="kdigo3">KDIGO 3 — Cr ×3.0 ó ≥4.0 ó diálisis</option><option value="hd">En hemodiálisis</option></select><span class="field-hint">AKI afecta acumulación de metabolito activo [ref 8,34]</span></div>
+            <div class="field"><label class="field-label">Injuria Renal Aguda</label><select class="field-input" id="r-aki" onchange="recalcReg()"><option value="nd">— No evaluado —</option><option value="no">Sin AKI</option><option value="kdigo1">KDIGO 1 — Cr ×1.5-1.9 ó +0.3</option><option value="kdigo2">KDIGO 2 — Cr ×2.0-2.9</option><option value="kdigo3">KDIGO 3 — Cr ×3.0 ó ≥4.0 ó diálisis</option><option value="hd">En hemodiálisis</option></select><span class="field-hint">AKI afecta acumulación de metabolito activo [ref 8,34]</span></div>
             <div class="field"><label class="field-label">Bilirrubina Total</label><input type="number" class="field-input" id="r-bili" step="0.1" oninput="validateField(this,'r-bili');recalcReg()"><span class="field-warn" id="warn-r-bili"></span></div>
-            <div class="field"><label class="field-label">Child-Pugh</label><select class="field-input" id="r-child" onchange="recalcReg()"><option value="N">Normal</option><option value="A">Child A</option><option value="B">Child B</option><option value="C">Child C</option></select></div>
-            <div class="field"><label class="field-label">Interacc. CYP3A4</label><select class="field-input" id="r-cyp" onchange="recalcReg()"><option value="none">Sin interacción conocida</option><option value="moderate">Inhib. Moderado — Amiodarona, Fluconazol, Diltiazem, Verapamilo, Eritromicina</option><option value="strong">Inhib. Fuerte — Claritromicina, Voriconazol, Itraconazol, Ketoconazol, Ritonavir</option><option value="inducer">Inductor — Fenitoína, Rifampicina, Dexametasona altas dosis, Carbamazepina</option></select><span class="field-hint">Moderado: ↑ ~40% · Fuerte: ↑ 70–90% · Inductor: ↓ niveles [ref 9,10]</span></div>
+            <div class="field"><label class="field-label">Child-Pugh</label><select class="field-input" id="r-child" onchange="recalcReg()"><option value="nd">— No evaluado —</option><option value="N">Normal</option><option value="A">Child A</option><option value="B">Child B</option><option value="C">Child C</option></select></div>
+            <div class="field"><label class="field-label">Interacc. CYP3A4</label><select class="field-input" id="r-cyp" onchange="recalcReg()"><option value="nd">— No evaluado —</option><option value="none">Sin interacción conocida</option><option value="moderate">Inhib. Moderado — Amiodarona, Fluconazol, Diltiazem, Verapamilo, Eritromicina</option><option value="strong">Inhib. Fuerte — Claritromicina, Voriconazol, Itraconazol, Ketoconazol, Ritonavir</option><option value="inducer">Inductor — Fenitoína, Rifampicina, Dexametasona altas dosis, Carbamazepina</option></select><span class="field-hint">Moderado: ↑ ~40% · Fuerte: ↑ 70–90% · Inductor: ↓ niveles [ref 9,10]</span></div>
           </div>
           </div>
 
@@ -392,7 +392,7 @@ textarea.field-input{resize:vertical;min-height:60px;font-size:12px;line-height:
               <div class="grid-4" style="margin-bottom:10px">
                 <div class="field"><label class="field-label">FiO₂ (%)</label><input type="number" class="field-input" id="r-sofa-fio2" min="21" max="100" oninput="calcSOFA2()"></div>
                 <div class="field"><label class="field-label">PaO₂ (mmHg)</label><input type="number" class="field-input" id="r-sofa-pao2" oninput="calcSOFA2()"><span class="field-hint">Si tenés gases</span></div>
-                <div class="field"><label class="field-label">SpO₂ (%)</label><input type="number" class="field-input" id="r-sofa-spo2" max="100" oninput="calcSOFA2()"><span class="field-hint">Si no tenés gases</span></div>
+                <div class="field"><label class="field-label">SpO₂ (%)</label><input type="number" class="field-input" id="r-sofa-spo2" max="100" oninput="calcSOFA2()"><span class="field-hint">Si no tenés gases y es menor a 98</span></div>
                 <div class="field"><label class="field-label">Soporte resp.</label><select class="field-input" id="r-sofa-resp-support" onchange="calcSOFA2()"><option value="no">Sin soporte avanzado</option><option value="avanzado">VNI / CPAP / HFNC</option><option value="vm">Ventilación mecánica</option><option value="ecmovv">ECMO V-V</option></select></div>
               </div>
               <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.10em;text-transform:uppercase;color:var(--ink3);font-weight:600;margin-bottom:6px">Cardiovascular <span style="font-weight:400;text-transform:none">(noradrenalina automática)</span></div>
@@ -408,8 +408,8 @@ textarea.field-input{resize:vertical;min-height:60px;font-size:12px;line-height:
               </div>
               <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.10em;text-transform:uppercase;color:var(--ink3);font-weight:600;margin-bottom:6px">Renal <span style="font-weight:400;text-transform:none">(creatinina automática)</span></div>
               <div class="grid-2" style="margin-bottom:10px">
-                <div class="field"><label class="field-label">Diuresis (mL/kg/h)</label><input type="number" class="field-input" id="r-sofa-uo" step="0.1" oninput="calcSOFA2()"><span class="field-hint">Para criterio de oliguria</span></div>
-                <div class="field"><label class="field-label">RRT / diálisis por IRA</label><select class="field-input" id="r-sofa-rrt" onchange="calcSOFA2()"><option value="no">No</option><option value="si">Sí (= 4 puntos)</option></select></div>
+                <div class="field"><label class="field-label">Diuresis (mL/kg/h)</label><input type="number" class="field-input" id="r-sofa-uo" step="0.1" oninput="calcSOFA2()"><span class="field-hint">Promedio de 24 h</span></div>
+                <div class="field"><label class="field-label">RRT / diálisis (incluye crónica)</label><select class="field-input" id="r-sofa-rrt" onchange="calcSOFA2()"><option value="no">No</option><option value="si">Sí (= 4 puntos)</option></select></div>
               </div>
               <div id="sofa2-result"></div>
               <input type="hidden" id="r-sofa2-total"><input type="hidden" id="r-sofa2-resp"><input type="hidden" id="r-sofa2-cardio"><input type="hidden" id="r-sofa2-coag"><input type="hidden" id="r-sofa2-liver"><input type="hidden" id="r-sofa2-neuro"><input type="hidden" id="r-sofa2-renal">
@@ -527,7 +527,7 @@ textarea.field-input{resize:vertical;min-height:60px;font-size:12px;line-height:
           <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px">
             <div class="computed-block"><div class="computed-label">Dosis</div><div class="computed-val accent" id="reg-dose">—</div><div class="computed-unit" id="reg-dose-unit">mg/kg/h</div></div>
             <div class="computed-block"><div class="computed-label">Carga Día</div><div class="computed-val" id="reg-acum">—</div><div class="computed-unit">mg/kg (este registro)</div></div>
-            <div class="computed-block" style="border:1px solid rgba(149,64,14,0.25)"><div class="computed-label">ΣAcum Total</div><div class="computed-val" id="reg-acum-total" style="color:var(--amber)">—</div><div class="computed-unit">mg/kg (toda la internación)</div></div>
+            <div class="computed-block" style="border:1px solid rgba(149,64,14,0.25)"><div class="computed-label">ΣAcum Total</div><div class="computed-val" id="reg-acum-total" style="color:var(--amber)">—</div><div class="computed-unit">mg/kg (hasta este registro)</div></div>
             <div class="computed-block"><div class="computed-label">eGFR</div><div class="computed-val" id="reg-egfr">—</div><div class="computed-unit" id="reg-egfr-hint">ml/min/1.73m² [CKD-EPI 2021]</div></div>
             <div class="computed-block"><div class="computed-label">ΔBalance</div><div class="computed-val" id="reg-balance-total" style="color:var(--ink2)">—</div><div class="computed-unit">ml vs registro previo</div></div>
           </div>
@@ -729,8 +729,8 @@ textarea.field-input{resize:vertical;min-height:60px;font-size:12px;line-height:
     <div class="grid-2" style="margin-bottom:14px"><div class="field"><label class="field-label">Diagnóstico de ingreso</label><input type="text" class="field-input" id="np-diag"></div><div class="field"><label class="field-label">Antecedentes patológicos</label><input type="text" class="field-input" id="np-ap"></div></div>
     <div class="section-label">// Factores Basales e Investigación</div>
     <div class="grid-4" style="margin-bottom:14px">
-      <div class="field"><label class="field-label">Child-Pugh basal</label><select class="field-input" id="np-child"><option value="N">Normal</option><option value="A">Child A</option><option value="B">Child B</option><option value="C">Child C</option></select></div>
-      <div class="field"><label class="field-label">Estado renal basal</label><select class="field-input" id="np-renal"><option value="normal">Normal</option><option value="erc">ERC sin diálisis</option><option value="erc-hd">ERC en hemodiálisis</option></select><span class="field-hint">Afecta eliminación α-OH-midazolam</span></div>
+      <div class="field"><label class="field-label">Child-Pugh basal</label><select class="field-input" id="np-child"><option value="nd">— No evaluado —</option><option value="N">Normal</option><option value="A">Child A</option><option value="B">Child B</option><option value="C">Child C</option></select></div>
+      <div class="field"><label class="field-label">Estado renal basal</label><select class="field-input" id="np-renal"><option value="nd">— No evaluado —</option><option value="normal">Normal</option><option value="erc">ERC sin diálisis</option><option value="erc-hd">ERC en hemodiálisis</option></select><span class="field-hint">Afecta eliminación α-OH-midazolam</span></div>
       <div class="field"><label class="field-label">APACHE II ingreso</label><input type="number" class="field-input" id="np-apache"></div>
       <div class="field"><label class="field-label">ID Estudio</label><input type="text" class="field-input" id="np-study-id" placeholder="ej: MIRA-001"><span class="field-hint">Para exportación pseudonimizada</span></div>
       <div class="field"><label class="field-label">Investigador</label><input type="text" class="field-input" id="np-investigador" value="Dr. Castro F.A."><span class="field-hint">Quien carga los datos</span></div>
@@ -856,7 +856,7 @@ const REFERENCES = [
   {n:1, tag:'Proteínas/PK', text:'Bauer TM, Ritz R, Haberthür C, Ha HR, Hunkeler W, Sleight AJ, et al. Prolonged sedation due to accumulation of conjugated metabolites of midazolam. Lancet. 1995;346(8968):145-7.'},
   {n:2, tag:'PK UCI', text:'Oldenhof H, de Jong M, Steenhoek A, Janknegt R. Clinical pharmacokinetics of midazolam in intensive care patients, a wide interpatient variability? Clin Pharmacol Ther. 1988;43(3):263-9.'},
   {n:3, tag:'Guías PADIS', text:'Devlin JW, Skrobik Y, Gélinas C, Needham DM, Slooter AJC, Pandharipande PP, et al. Clinical Practice Guidelines for the Prevention and Management of Pain, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption in Adult Patients in the ICU. Crit Care Med. 2018;46(9):e825-e873.'},
-  {n:4, tag:'AAG/Proteínas', text:'Patel IH, Soni PP, Fukuda EK, Smith DF, Boudoulas H. The pharmacokinetics of midazolam in patients with congestive heart failure. Br J Clin Pharmacol. 1990;29(5):565-9.'},
+  {n:4, tag:'PK/Insuf. cardíaca', text:'Patel IH, Soni PP, Fukuda EK, Smith DF, Boudoulas H. The pharmacokinetics of midazolam in patients with congestive heart failure. Br J Clin Pharmacol. 1990;29(5):565-9.'},
   {n:5, tag:'RASS', text:'Sessler CN, Gosnell MS, Grap MJ, Brophy GM, O\'Neal PV, Keane KA, et al. The Richmond Agitation-Sedation Scale: validity and reliability in adult intensive care unit patients. Am J Respir Crit Care Med. 2002;166(10):1338-44.'},
   {n:6, tag:'APACHE II', text:'Knaus WA, Draper EA, Wagner DP, Zimmerman JE. APACHE II: a severity of disease classification system. Crit Care Med. 1985;13(10):818-29.'},
   {n:7, tag:'SOFA', text:'Vincent JL, Moreno R, Takala J, Willatts S, De Mendonça A, Bruining H, et al. The SOFA (Sepsis-related Organ Failure Assessment) score to describe organ dysfunction/failure. Intensive Care Med. 1996;22(7):707-10.'},
@@ -864,7 +864,7 @@ const REFERENCES = [
   {n:9, tag:'CYP3A4', text:'Wandel C, Böcker R, Böhrer H, Browne A, Rügheimer E, Martin E. Midazolam is metabolized by at least three different cytochrome P450 enzymes. Br J Anaesth. 1994;73(5):658-61.'},
   {n:10, tag:'CYP3A4 DDI', text:'Zhou SF, Xue CC, Yu XQ, Li C, Wang G. Clinically important drug interactions potentially involving mechanism-based inhibition of cytochrome P450 3A4 and the role of therapeutic drug monitoring. Ther Drug Monit. 2007;29(6):687-710.'},
   {n:11, tag:'eGFR', text:'Inker LA, Eneanya ND, Coresh J, Tighiouart H, Wang D, Sang Y, et al. New Creatinine- and Cystatin C-Based Equations to Estimate GFR without Race. N Engl J Med. 2021;385(19):1737-49.'},
-  {n:12, tag:'PK Poblacional', text:'Swart EL, Zuideveld KP, de Jongh J, Danhof M, Thijs LG, Strack van Schijndel RJM. Population pharmacokinetic analysis for midazolam and its two active metabolites in critically ill patients. Clin Pharmacokinet. 2004;43(2):103-14.'},
+  {n:12, tag:'PK Poblacional', text:'Swart EL, Zuideveld KP, de Jongh J, Danhof M, Thijs LG, Strack van Schijndel RM. Comparative population pharmacokinetics of lorazepam and midazolam during long-term continuous infusion in critically ill patients. Br J Clin Pharmacol. 2004;57(2):135-45. PMID: 14748812.'},
   {n:13, tag:'Guías Sedación', text:'Barr J, Fraser GL, Puntillo K, Ely EW, Gélinas C, Dasta JF, et al. Clinical practice guidelines for the management of pain, agitation, and delirium in adult patients in the intensive care unit. Crit Care Med. 2013;41(1):263-306.'},
   {n:14, tag:'PK/Obesidad', text:'Greenblatt DJ, Abernethy DR, Locniskar A, Harmatz JS, Limjuco RA, Shader RI. Effect of age, gender, and obesity on midazolam kinetics. Anesthesiology. 1984;61(1):27-35.'},
   {n:15, tag:'Vd/Obesidad', text:'Leykin Y, Miotto L, Pellis T. Pharmacokinetic considerations in the obese. Best Pract Res Clin Anaesthesiol. 2011;25(1):27-36.'},
@@ -872,7 +872,7 @@ const REFERENCES = [
   {n:17, tag:'α-OH-midazolam', text:'de Wildt SN, de Hoog M, Vinks AA, van der Giesen E, van den Anker JN. Population pharmacokinetics and metabolism of midazolam in pediatric intensive care patients. Crit Care Med. 2003;31(7):1952-8.'},
   {n:18, tag:'IBW', text:'Devine BJ. Gentamicin therapy. Drug Intell Clin Pharm. 1974;8:650-5.'},
   {n:19, tag:'ABW', text:'Erstad BL. Dosing of medications in morbidly obese patients in the intensive care unit setting. Intensive Care Med. 2004;30(1):18-32.'},
-  {n:20, tag:'Hipotermia', text:'Fritz HG, Holzmayr M, Walter B, Moeritz KU, Lupp A, Bauer R. The effect of mild hypothermia on whole-body energy requirements and on hepatic drug clearance. Anesth Analg. 2005;100(3):691-7.'},
+  {n:20, tag:'Hipotermia (porcino, fentanilo)', text:'Fritz HG, Holzmayr M, Walter B, Moeritz KU, Lupp A, Bauer R. The effect of mild hypothermia on plasma fentanyl concentration and biotransformation in juvenile pigs. Anesth Analg. 2005;100(4):996-1002. PMID: 15781513.'},
   {n:21, tag:'Hipotermia/CYP', text:'Tortorici MA, Kochanek PM, Poloyac SM. Effects of hypothermia on drug disposition, metabolism, and response: a focus of hypothermia-mediated alterations on the cytochrome P450 enzyme system. Crit Care Med. 2007;35(9):2196-204.'},
   {n:22, tag:'Child-Pugh', text:'Pugh RN, Murray-Lyon IM, Dawson JL, Pietroni MC, Williams R. Transection of the oesophagus for bleeding oesophageal varices. Br J Surg. 1973;60(8):646-9.'},
   {n:23, tag:'Hepático', text:'MacGilchrist AJ, Birnie GG, Cook A, Scobie G, Murray T, Watkinson G, et al. Pharmacokinetics and pharmacodynamics of intravenous midazolam in patients with severe alcoholic cirrhosis. Gut. 1986;27(2):190-5.'},
@@ -887,17 +887,18 @@ const REFERENCES = [
   {n:32, tag:'CAM-ICU', text:'Ely EW, Inouye SK, Bernard GR, Gordon S, Francis J, May L, et al. Delirium in mechanically ventilated patients: validity and reliability of the confusion assessment method for the intensive care unit (CAM-ICU). JAMA. 2001;286(21):2703-10.'},
   {n:33, tag:'NAd/Flujo hepático', text:'Meier-Hellmann A, Reinhart K, Bredle DL, Specht M, Hannemann L, Spies C. Epinephrine impairs splanchnic perfusion in septic shock. Crit Care Med. 1997;25(3):399-404.'},
   {n:34, tag:'AKI/Metabolito renal', text:'Bauer TM, Ritz R, Haberthür C, Ha HR, Hunkeler W, Sleight AJ, et al. Prolonged sedation due to accumulation of conjugated metabolites of midazolam. Lancet. 1995;346(8968):145-7.'},
-  {n:35, tag:'BNM/ARDS', text:'Moss M, Huang DT, Brower RG, Ferguson ND, Ginde AA, Gong MN, et al. Guidelines for the Administration of Neuromuscular Blockade in Adults With ARDS. Crit Care Med. 2020;48(9):e766-e784.'},
-  {n:36, tag:'BNM UCI/Review', text:'Jung C, Grensemann J, Ulm B, Michels G, Wittenstein J. Neuromuscular Blockade in the Critically Ill. Med Klin Intensivmed Notfmed. 2024.'},
-  {n:37, tag:'BNM UCI/Práctica', text:'Iavarone IG, Mancino A, Rasulo FA, Bonomo M, Romagnoli S. Management of Neuromuscular Blocking Agents in Critically Ill Patients with Lung Diseases. J Clin Med. 2024;13(4):1123.'},
-  {n:38, tag:'ICU-AW/NMBA', text:'Bellaver P, Almeida de Oliveira DM, de Carvalho SR, Timenetsky KT, Taniguchi LU. Association between neuromuscular blocking agents and the development of intensive care unit-acquired weakness: a systematic review with meta-analysis. J Crit Care. 2023;74:154267.'},
+  {n:35, tag:'BNM/ARDS', text:'⚠ PENDIENTE: no localizada en PubMed (14/12/2026), no citar. Moss M, Huang DT, Brower RG, Ferguson ND, Ginde AA, Gong MN, et al. Guidelines for the Administration of Neuromuscular Blockade in Adults With ARDS. Crit Care Med. 2020;48(9):e766-e784.'},
+  {n:36, tag:'BNM UCI/Review', text:'⚠ PENDIENTE: no localizada en PubMed (14/12/2026), no citar. Jung C, Grensemann J, Ulm B, Michels G, Wittenstein J. Neuromuscular Blockade in the Critically Ill. Med Klin Intensivmed Notfmed. 2024.'},
+  {n:37, tag:'BNM UCI/Práctica', text:'Iavarone IG, Al-Husinat L, Vélez-Páez JL, Robba C, Silva PL, Rocco PRM, et al. Management of Neuromuscular Blocking Agents in Critically Ill Patients with Lung Diseases. J Clin Med. 2024;13(4):1182. PMID: 38398494.'},
+  {n:38, tag:'ICU-AW/NMBA', text:'Bellaver P, Schaeffer AF, Leitao CB, Rech TH, Nedel WL. Association between neuromuscular blocking agents and the development of intensive care unit-acquired weakness (ICU-AW): A systematic review with meta-analysis and trial sequential analysis. Anaesth Crit Care Pain Med. 2023;42(3):101202. PMID: 36804373.'},
   {n:39, tag:'Atracurio/Dosis', text:'Atracurium besylate injection prescribing information. DailyMed / Pfizer labeling. Average ICU infusion rates around 11–13 mcg/kg/min, with broad variability. Accessed 2026.'},
   {n:40, tag:'Pancuronio/Eliminación', text:'Das GN, Singh M. Pancuronium. StatPearls. Updated 2023/2025. Predominant renal elimination (~80%), with vagolytic cardiovascular effects and infusion ranges around 0.7–2 mcg/kg/min.'},
   {n:41, tag:'Vecuronio/PK', text:'Vecuronium bromide prescribing information. DailyMed / Pfizer labeling. Continuous infusion may start around 1 mcg/kg/min after bolus recovery; prolonged ICU use is not sufficiently studied in labeling. Accessed 2026.'},
-  {n:42, tag:'Rocuronio UCI', text:'Aldhaeefi M, Almotairi A, Alharbi A, et al. Evaluation of Rocuronium Continuous Infusion in Critically Ill Patients During the COVID-19 Pandemic and Drug Shortages. Ann Pharmacother. 2021;55(12):1487-1494. Median maintenance around 4.3 mcg/kg/min with prolonged recovery concerns in critical illness.'},
+  {n:42, tag:'Rocuronio UCI', text:'Aldhaeefi M, Dube KM, Kovacevic MP, Szumita PM, Lupi KE, DeGrado JR. Evaluation of Rocuronium Continuous Infusion in Critically Ill Patients During the COVID-19 Pandemic and Drug Shortages. J Pharm Pract. 2023;36(2):249-255. PMID: 34281428. — Mediana de mantenimiento 4.3 mcg/kg/min.'},
   {n:43, tag:'Delirium/Mida 2024', text:'van Gelder TG, van Diem-Zaal IJ, Dijkstra-Kersten SMA, de Mul N, Lalmohamed A, Slooter AJC. The risk of delirium after sedation with propofol or midazolam in intensive care unit patients. Br J Clin Pharmacol. 2024 Jun;90(6):1471-1479. PMID: 38482541. DOI: 10.1111/bcp.16031. — Cohorte prospectiva, n=950. Midazolam vs propofol: HR delirium adj 1.32 (IC95% 1.05–1.66). Umbral dosis acumulada ≥455 mg IV: HR 1.67 (IC95% 1.13–2.47).'},
   {n:44, tag:'MZ/CSF 2024', text:'Farrar JE, Stefanos SS, Cava L, Kiser TH, Mueller SW, Neumann R, Reynolds PM, Sherman DS, MacLaren R. Correlation Between Serum and CSF Concentrations of Midazolam and 1-Hydroxy-Midazolam in Critically Ill Neurosurgical Patients. Ann Pharmacother. 2025 Mar;59(3):244-249. PMID: 39164827. DOI: 10.1177/10600280241271130. — n=18, DVE, infusión continua. Las concentraciones séricas no predicen el RASS. La sedación se correlacionó débilmente con LCR-1-OH-MZ únicamente → el monitoreo farmacodinámico (RASS) es indispensable.'},
-  {n:45, tag:'Sedación/Review 2024', text:'Carini FC, Luz M, Gusmao-Flores D. Enhancing patient care: updated sedative choices in the intensive care unit. Front Med (Lausanne). 2024 Nov 14;11:1497866. PMID: 39630831. PMC: PMC11634283. — Revisión narrativa 2024. Paradigma de sedación liviana, estrategias individualizadas, propofol y dexmedetomidina como primera línea; benzodiazepinas como última opción por riesgo de delirium y acumulación.'}
+  {n:45, tag:'Sedación/Editorial 2024', text:'Carini FC, Luz M, Gusmao-Flores D. Enhancing patient care: updated sedative choices in the intensive care unit. Crit Care Sci. 2024;36:e20240152en. PMID: 39630831. — Editorial.'},
+  {n:46, tag:'SOFA-2', text:'Ranzani OT, Singer M, Salluh JIF, Shankar-Hari M, Pilcher D, Berger-Estilita J, et al. Development and Validation of the Sequential Organ Failure Assessment (SOFA)-2 Score. JAMA. 2025;334(23):2090-2103. PMID: 41159833.'}
 ];
 
 // =====================================================
@@ -906,7 +907,7 @@ const REFERENCES = [
 function id(x){ return document.getElementById(x); }
 function g(x){ const e=id(x); return e ? parseFloat(e.value)||0 : 0; }
 function gs(x){ const e=id(x); return e ? e.value : ''; }
-function nowDateStr(){ return new Date().toISOString().split('T')[0]; }
+function nowDateStr(d=new Date()){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; } // fecha local, no UTC
 function nowTimeStr(){ const d=new Date(); return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
 function genId(){ return 'PT-'+cryptoRandom(8).toUpperCase(); }
 function cryptoRandom(n){ const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',a=new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a,x=>c[x%c.length]).join(''); }
@@ -1022,7 +1023,9 @@ function calcMIRA(data,peso,age,sex,talla){
   const conc=midaMg/midaMl;
   const pd=talla?getPesoDosis({peso,talla,sexo:sex}):peso;
   const dosis=(conc*mlh)/pd;
-  const eLoad=dosis*horas;
+  // Exposición acumulada hasta este registro; sin ella, la del registro aislado
+  const hTot=data.horasAcum??horas;
+  const eLoad=data.cargaAcum??dosis*horas;
   const egfr=calcEGFR(age,sex,creat);
   const bmi=talla?calcBMI(peso,talla):0;
   const norepi=data.norepiDose||0;
@@ -1030,19 +1033,16 @@ function calcMIRA(data,peso,age,sex,talla){
   // Cumulative load (0-3)
   if(eLoad>20) score+=3; else if(eLoad>10) score+=2; else if(eLoad>5) score+=1;
   // Hours of infusion (0-3)
-  if(horas>72) score+=3; else if(horas>48) score+=2; else if(horas>24) score+=1;
+  if(hTot>72) score+=3; else if(hTot>48) score+=2; else if(hTot>24) score+=1;
   // Child-Pugh (0-3) [ref 22,23]
   if(child==='C') score+=3; else if(child==='B') score+=2; else if(child==='A') score+=1;
   // Renal (0-3) [ref 8,11,34] — eGFR + AKI + ERC basal
   // α-OH-midazolam (metabolito activo) se acumula en falla renal
-  let renalScore=0;
-  if(aki==='hd'||renalBase==='erc-hd') renalScore=3; // en hemodiálisis
-  else if(aki==='kdigo3') renalScore=3;
-  else if(aki==='kdigo2') renalScore=2;
-  else if(aki==='kdigo1'||renalBase==='erc') renalScore=1;
-  else if(egfr>0&&egfr<30) renalScore=2;
-  else if(egfr>0&&egfr<60) renalScore=1;
-  score+=renalScore;
+  // Vale el peor de los tres criterios: agregar un diagnóstico nunca baja el puntaje
+  const renalAki={hd:3,kdigo3:3,kdigo2:2,kdigo1:1}[aki]||0;
+  const renalPrevio={'erc-hd':3,erc:1}[renalBase]||0;
+  const renalEgfr=egfr>0&&egfr<30?2:egfr>0&&egfr<60?1:0;
+  score+=Math.max(renalAki,renalPrevio,renalEgfr);
   // Albumin (0-2) [ref 24,25]
   if(alb>0&&alb<2.0) score+=2; else if(alb>0&&alb<3.0) score+=1;
   // CYP3A4 (-1 to 3) [ref 9,10]
@@ -1067,7 +1067,7 @@ function calcIRAM(data,peso,talla,sex){
   const conc=midaMg/midaMl;
   const pd=talla?getPesoDosis({peso,talla,sexo:sex}):peso;
   const dosis=(conc*mlh)/pd;
-  const eLoad=dosis*horas;
+  const eLoad=data.cargaAcum??dosis*horas;
   const fAlb=4.0/Math.max(alb||1,0.5);
   // PCR en mg/dL: factor inflamatorio escalado a misma proporción
   const fInfl=1+((pcr||0)/10);
@@ -1085,6 +1085,24 @@ function calcIRAM(data,peso,talla,sex){
   return eLoad*fAlb*fInfl*fHep*fTemp*fVaso*fRenal;
 }
 
+// Componentes del MIRA sin cargar. Suman 0 puntos, así que el puntaje queda incompleto.
+function miraMissing(data){
+  const f=[],aki=data.aki||'nd',rb=data.renalBase||'nd';
+  if(!(data.alb>0)) f.push('albúmina');
+  if(!(data.temp>0)) f.push('temperatura');
+  if(!data.child||data.child==='nd') f.push('Child-Pugh');
+  if(!data.cyp||data.cyp==='nd') f.push('interacciones CYP3A4');
+  // Con el puntaje renal máximo ya definido, lo demás no cambia nada
+  if(!(aki==='hd'||aki==='kdigo3'||rb==='erc-hd')){
+    if(!(data.creat>0)) f.push('creatinina');
+    if(aki==='nd') f.push('lesión renal aguda');
+    if(rb==='nd') f.push('estado renal basal');
+  }
+  return f;
+}
+// Número del formulario, o null si está vacío (0 es un valor válido)
+function numOrNull(x){ const v=parseFloat(gs(x)); return Number.isFinite(v)?v:null; }
+function miraMark(d){ return d&&d.miraFaltan?`<span title="Incompleto. Falta: ${d.miraFaltan}">*</span>`:''; }
 function miraRisk(s){ return s>=12?'Severo':s>=8?'Alto':s>=4?'Moderado':'Bajo'; }
 function miraClass(s){ return s>=12?'sev':s>=8?'high':s>=4?'mod':'low'; }
 function miraColor(s){ return s>=12?'var(--purple)':s>=8?'var(--red)':s>=4?'var(--amber)':'var(--green)'; }
@@ -1116,8 +1134,7 @@ function normalizePatients(){
       d.fechaHora=d.fechaHora||`${d.fecha}T${d.hora}`;
       d.diaExp=d.diaExp||idx+1;
       d.outcomeDay=d.outcomeDay||p.outcome||'activo';
-      d.temp=d.temp||0;
-      d.ffRef=d.ffRef||0;
+      ['temp','ffRef','ff','alb','pcr','creat','bili','egfr','bioDose'].forEach(k=>{d[k]=d[k]||null;});
       d.createdAt=d.createdAt||0;
       d.modifiedAt=d.modifiedAt||0;
       // v7 fields
@@ -1185,6 +1202,14 @@ function recomputePatientDerivedFields(p){
     runningHours+=(Number(d.horas)||0);
     d.acumTotal=parseFloat(running.toFixed(3));
     d.midaHoursTotal=parseFloat(runningHours.toFixed(1));
+    d.miraFaltan=miraMissing(scoreDataFromRecord(p,d)).join(', ');
+    // Solo registros con la definición vigente de horas; los viejos conservan su puntaje
+    if(d.horasModo==='registro'){
+      const sd=scoreDataFromRecord(p,d);
+      d.mira=calcMIRA(sd,p.peso,p.edad,p.sexo,p.talla);
+      const ir=calcIRAM(sd,p.peso,p.talla,p.sexo);
+      d.iram=ir===null?null:parseFloat(ir.toFixed(2));
+    }
     const sofaVal=(d.sofa2!==null&&d.sofa2!==undefined&&d.sofa2!=='')?Number(d.sofa2):null;
     if(sofaVal!==null&&!isNaN(sofaVal)){
       if(firstSofa===null) firstSofa=sofaVal;
@@ -1206,6 +1231,23 @@ function recomputePatientDerivedFields(p){
     d.balanceTotal=parseFloat(bal.toFixed(0));
     lastBalanceAccum=bal;
   });
+}
+// Horas y carga acumuladas hasta un registro todavía no guardado, incluyéndolo.
+// No suma los registros posteriores cuando se edita uno viejo.
+function exposureForDraft(p,draft,editIdx){
+  const list=[...((p&&p.days)||[])];
+  if(editIdx!==null&&editIdx!==undefined) list[editIdx]=draft; else list.push(draft);
+  list.sort(compareDayRecords);
+  let horas=0,carga=0,prev=null;
+  for(const d of list){
+    horas+=Number(d.horas)||0; carga+=parseFloat((Number(d.acum)||0).toFixed(3));
+    if(d===draft) break;
+    prev=d;
+  }
+  // Horas de reloj desde el registro anterior (null si no se puede calcular)
+  const a=prev?Date.parse(prev.fechaHora):NaN,b=Date.parse(draft.fechaHora);
+  const desdePrevio=b>=a?(b-a)/3600000:null;
+  return {horas:parseFloat(horas.toFixed(1)),carga:parseFloat(carga.toFixed(3)),desdePrevio};
 }
 function sortedPatientDays(p){return [...((p&&p.days)||[])].sort(compareDayRecords);}
 function midazolamHoursTotal(p){
@@ -1249,12 +1291,16 @@ function setView(v){
 // =====================================================
 // PATIENT MANAGEMENT
 // =====================================================
+function nextStudyId(){
+  const max=patients.reduce((m,p)=>{const x=/^MIRA-(\d+)$/.exec(p.studyId||'');return x?Math.max(m,+x[1]):m;},0);
+  return 'MIRA-'+String(Math.max(max,patients.length)+1).padStart(3,'0');
+}
 function openNewPt(){
   ['np-ape','np-nom','np-edad','np-peso','np-talla','np-diag','np-ap','np-apache','np-study-id'].forEach(x=>id(x).value='');
-  id('np-sexo').value='M'; id('np-child').value='N'; id('np-renal').value='normal'; id('np-fecha').value=nowDateStr();
+  id('np-sexo').value='M'; id('np-child').value='nd'; id('np-renal').value='nd'; id('np-fecha').value=nowDateStr();
   id('np-investigador').value='Dr. Castro F.A.';
   // Auto-generate study ID
-  id('np-study-id').value='MIRA-'+String(patients.length+1).padStart(3,'0');
+  id('np-study-id').value=nextStudyId();
   id('np-body-calc').textContent='Completar peso + talla';
   ['warn-np-edad','warn-np-peso','warn-np-talla'].forEach(w=>{if(id(w))id(w).textContent='';});
   id('modal-newpt').style.display='flex';
@@ -1262,11 +1308,20 @@ function openNewPt(){
 function saveNewPt(){
   const ape=id('np-ape').value.trim(),nom=id('np-nom').value.trim();
   if(!ape||!nom){notify('Ingresá apellido y nombre');return;}
-  const peso=parseFloat(id('np-peso').value)||70;
+  const peso=parseFloat(id('np-peso').value)||0;
+  if(!peso){notify('El peso es necesario: define la dosis por kg');return;}
+  if(!(parseFloat(id('np-edad').value)>0)){notify('La edad es necesaria: define la elegibilidad');return;}
   const talla=parseFloat(id('np-talla').value)||0;
   if(!talla){notify('La talla es necesaria para IMC/ABW');return;}
-  const pt={id:genId(),studyId:id('np-study-id').value.trim()||('MIRA-'+String(patients.length+1).padStart(3,'0')),investigador:id('np-investigador').value.trim()||'',apellido:ape,nombre:nom,sexo:gs('np-sexo'),edad:parseFloat(id('np-edad').value)||0,peso,talla,fechaIngreso:id('np-fecha').value||nowDateStr(),diagnostico:id('np-diag').value.trim(),antecedentes:id('np-ap').value.trim(),childBase:gs('np-child'),renalBase:gs('np-renal')||'normal',cypBase:'none',apache:parseFloat(id('np-apache').value)||0,outcome:'activo',diasArm:null,days:[],createdAt:Date.now()};
+  const sid=id('np-study-id').value.trim();
+  if(sid&&patients.some(p=>p.studyId===sid)){notify(`El código ${sid} ya existe. Usá otro.`);return;}
+  const pt={id:genId(),studyId:id('np-study-id').value.trim()||nextStudyId(),investigador:id('np-investigador').value.trim()||'',apellido:ape,nombre:nom,sexo:gs('np-sexo'),edad:parseFloat(id('np-edad').value)||0,peso,talla,fechaIngreso:id('np-fecha').value||nowDateStr(),diagnostico:id('np-diag').value.trim(),antecedentes:id('np-ap').value.trim(),childBase:gs('np-child')||'nd',renalBase:gs('np-renal')||'nd',cypBase:'nd',apache:parseFloat(id('np-apache').value)||0,outcome:'activo',diasArm:null,days:[],createdAt:Date.now()};
   patients.push(pt); save(); renderTable(); closeModal(); activePtId=pt.id; notify(`${ape} creado. ID: ${pt.id}`); setView('registro');
+}
+// Única fuente de datos para recalcular MIRA/IRAM de un registro guardado (listado y detalle).
+function scoreDataFromRecord(p,d){
+  const exp=d.horasModo==='registro'?{horasAcum:d.midaHoursTotal,cargaAcum:d.acumTotal}:{};
+  return {...exp,mlh:d.mlh,midaMg:d.midaMg,midaMl:d.midaMl,horas:d.horas,alb:d.alb,child:d.child,cyp:d.cyp,creat:d.creat,pcr:d.pcr,temp:d.temp||0,norepiDose:d.norepiDose||0,aki:d.aki||'no',renalBase:p.renalBase||'normal'};
 }
 function renderTable(){
   const tbody=id('pt-tbody'); const q=(id('search-input').value||'').toLowerCase();
@@ -1274,7 +1329,7 @@ function renderTable(){
   if(!filtered.length){tbody.innerHTML='<tr><td colspan="10" style="text-align:center;padding:32px;color:var(--ink3);font-family:var(--mono);font-size:11px">Sin resultados</td></tr>';return;}
   tbody.innerHTML=filtered.map(p=>{
     const last=(p.days||[]).slice(-1)[0]; let miraB='';
-    if(last){ const data={mlh:last.mlh,midaMg:last.midaMg,midaMl:last.midaMl,horas:last.horas,alb:last.alb,child:last.child,cyp:last.cyp,creat:last.creat,pcr:last.pcr,temp:last.temp||0}; const m=calcMIRA(data,p.peso,p.edad,p.sexo,p.talla); miraB=`<span class="badge ${miraClass(m)}">${m} · ${miraRisk(m)}</span>`; }
+    if(last){ const data=scoreDataFromRecord(p,last); const m=calcMIRA(data,p.peso,p.edad,p.sexo,p.talla); miraB=`<span class="badge ${miraClass(m)}">${m} · ${miraRisk(m)}${miraMark(last)}</span>`; }
     const bmi=p.talla?calcBMI(p.peso,p.talla):0;
     const bmiCat=bmi?bmiCategory(bmi):{label:'—',cls:'gray'};
     const oc=p.outcome==='alta'?'<span class="outcome-chip alta">Alta</span>':p.outcome==='obito'?'<span class="outcome-chip obito">Óbito</span>':'<span class="outcome-chip activo">Activo</span>';
@@ -1295,15 +1350,22 @@ function openDetail(idPt){
   if((p.days||[]).length){
     html+=`<div class="section-label">// Evolución</div><div style="overflow-x:auto"><table class="daylog" style="min-width:900px"><thead><tr><th style="text-align:left">Fecha</th><th>D.ARM</th><th>Exp</th><th>ml/h</th><th>mg/kg/h</th><th>Acum</th><th>Alb</th><th>PCR</th><th>T°</th><th>FF%</th><th>FFref%</th><th>MIRA</th><th>IRAM</th><th>RASS</th></tr></thead><tbody>`;
     p.days.forEach(d=>{
-      const data={mlh:d.mlh,midaMg:d.midaMg,midaMl:d.midaMl,horas:d.horas,alb:d.alb,child:d.child,cyp:d.cyp,creat:d.creat,pcr:d.pcr,temp:d.temp||0,norepiDose:d.norepiDose||0};
+      const data=scoreDataFromRecord(p,d);
       const conc=d.midaMg/d.midaMl; const dosis=(conc*d.mlh)/pd;
       const m=calcMIRA(data,p.peso,p.edad,p.sexo,p.talla);
       const iram=calcIRAM(data,p.peso,p.talla,p.sexo);
-      html+=`<tr><td>${formatDT(d.fechaHora)}</td><td>${d.diaArm}</td><td>${d.diaExp||'—'}</td><td>${d.mlh?.toFixed?d.mlh.toFixed(1):'—'}</td><td>${dosis>0?dosis.toFixed(3):'—'}</td><td>${(dosis*d.horas)>0?(dosis*d.horas).toFixed(2):'—'}</td><td>${d.alb||'—'}</td><td>${d.pcr||'—'}</td><td>${d.temp||'—'}</td><td>${d.ff?d.ff.toFixed(1):'—'}</td><td>${d.ffRef?d.ffRef.toFixed(1):'—'}</td><td><span class="badge ${miraClass(m)}" style="font-size:8px">${m}</span></td><td>${iram===null?'—':iram.toFixed(1)}</td><td>${d.rass}</td></tr>`;
+      html+=`<tr><td>${formatDT(d.fechaHora)}</td><td>${d.diaArm}</td><td>${d.diaExp||'—'}</td><td>${d.mlh?.toFixed?d.mlh.toFixed(1):'—'}</td><td>${dosis>0?dosis.toFixed(3):'—'}</td><td>${(dosis*d.horas)>0?(dosis*d.horas).toFixed(2):'—'}</td><td>${d.alb||'—'}</td><td>${d.pcr||'—'}</td><td>${d.temp||'—'}</td><td>${d.ff?d.ff.toFixed(1):'—'}</td><td>${d.ffRef?d.ffRef.toFixed(1):'—'}</td><td><span class="badge ${miraClass(m)}" style="font-size:8px">${m}${miraMark(d)}</span></td><td>${iram===null?'—':iram.toFixed(1)}</td><td>${d.rass??'—'}</td></tr>`;
     });
     html+=`</tbody></table></div>`;
   }
+  const rbs=[['nd','— No evaluado —'],['normal','Normal'],['erc','ERC sin diálisis'],['erc-hd','ERC en hemodiálisis']];
+  html=`<div class="field" style="margin-bottom:14px;max-width:280px"><label class="field-label">Estado renal basal</label><select class="field-input" id="detail-renal" onchange="setRenalBase(this.value)">${rbs.map(([v,n])=>`<option value="${v}"${v===(p.renalBase||'nd')?' selected':''}>${n}</option>`).join('')}</select></div>`+html;
   id('detail-body').innerHTML=html; id('modal-ptdetail').style.display='flex';
+}
+// Al cambiarlo se recalculan todos los registros del paciente
+function setRenalBase(v){
+  const p=patients.find(x=>x.id===detailPtId); if(!p) return;
+  p.renalBase=v; recomputePatientDerivedFields(p); save(); renderTable(); openDetail(p.id); notify('Estado renal basal actualizado');
 }
 function goToReg(){ activePtId=detailPtId; closeModal(); setView('registro'); }
 function deletePt(){ if(!confirm('¿Eliminar paciente y registros?')) return; patients=patients.filter(p=>p.id!==detailPtId); save(); renderTable(); closeModal(); notify('Paciente eliminado'); }
@@ -1359,7 +1421,7 @@ function clearRegForm(){
   id('r-nad-mg').value='8'; id('r-nad-ml').value='100'; id('r-dobu-mg').value='250'; id('r-dobu-ml').value='100'; id('r-vp-ui').value='60'; id('r-vp-ml').value='100';
   id('r-norepi-calc').textContent='—'; id('r-dobu-calc').textContent='—'; id('r-vp-calc').textContent='—';
   id('r-turno').value=defaultTurno();
-  id('r-rass').value='-2'; id('r-rass-obj').value='-2'; id('r-child').value='N'; id('r-cyp').value='none'; id('r-aki').value='no';
+  id('r-rass').value=''; id('r-rass-obj').value=''; id('r-child').value='nd'; id('r-cyp').value='nd'; id('r-aki').value='nd';
   id('r-suspend').value='no'; id('r-extu-ok').value=''; id('r-outcome').value='activo';
   ['r-gcs-eye','r-gcs-verbal','r-gcs-motor'].forEach(f=>{if(id(f))id(f).value='';});
   if(id('r-gcs-total')) id('r-gcs-total').textContent='—';
@@ -1399,7 +1461,7 @@ function initReg(){
     nextDiaArm=last.diaArm||1; nextTurno='tarde';
   }
   const diaArm=nextDiaArm;
-  if(!editingDayIndex) id('r-turno').value=nextTurno;
+  if(editingDayIndex===null) id('r-turno').value=nextTurno;
   const bmi=p.talla?calcBMI(p.peso,p.talla):0;
   const pd=getPesoDosis(p);
   id('reg-pt-name').textContent=`${p.apellido}, ${p.nombre}`;
@@ -1414,7 +1476,7 @@ function initReg(){
     if(last.midaMg) id('r-mida-mg').value=last.midaMg;
     if(last.midaMl) id('r-mida-ml').value=last.midaMl;
     if(last.mlh) id('r-mida-mlh').value=last.mlh;
-    if(last.horas) id('r-mida-h').value=last.horas;
+    // Las horas no se copian: son propias de cada registro
     if(last.child) id('r-child').value=last.child;
     if(last.cyp) id('r-cyp').value=last.cyp;
     id('r-dia-exp').value=(last.diaExp||0)+1;
@@ -1440,7 +1502,7 @@ function initReg(){
     // Prefill BNM
     if((last.bnmMlh||0)>0 && last.bnmDrug){ prefillBNM(last); }
   } else {
-    id('r-child').value=p.childBase; id('r-cyp').value='none'; id('r-dia-exp').value='1';
+    id('r-child').value=p.childBase||'nd'; id('r-cyp').value='nd'; id('r-dia-exp').value='1';
   }
   renderDayLog(p); toggleSuspend(); toggleExtubationFields(); updateGlasgow(); onTurnoChange(); onRecordMetaChange(); recalcReg();
   if(id('view-datos') && id('view-datos').style.display!=='none') renderDB();
@@ -1496,7 +1558,7 @@ function loadDayForEdit(dayIdx){
   id('r-dia-exp').value=d.diaExp||'';
   id('r-mida-mg').value=d.midaMg; id('r-mida-ml').value=d.midaMl;
   id('r-mida-mlh').value=d.mlh||''; id('r-mida-h').value=d.horas||'';
-  id('r-rass').value=String(d.rass); id('r-rass-obj').value=String(d.rassObj);
+  id('r-rass').value=String(d.rass??''); id('r-rass-obj').value=String(d.rassObj??'');
   id('r-temp').value=d.temp||''; id('r-alb').value=d.alb||'';
   id('r-pcr').value=d.pcr||''; id('r-creat').value=d.creat||'';
   id('r-bili').value=d.bili||''; id('r-child').value=d.child||'N';
@@ -1602,7 +1664,7 @@ function toggleSuspend(){
   const sus=gs('r-suspend')==='si';
   id('r-suspend-time-field').style.display=sus?'':'none';
   id('r-wakeup-section').style.display=sus?'':'none';
-  ['r-mida-mg','r-mida-ml','r-mida-mlh','r-mida-h','r-alb','r-pcr','r-creat','r-bili','r-child','r-cyp','r-temp'].forEach(f=>{const el=id(f);if(el)el.disabled=sus;});
+  ['r-mida-mg','r-mida-ml','r-mida-mlh'].forEach(f=>{const el=id(f);if(el)el.disabled=sus;});
   if(!sus){if(id('reg-suspend-panel')){id('reg-suspend-panel').innerHTML='';id('reg-suspend-panel').style.display='none';}if(id('reg-suspend-pk-panel')){id('reg-suspend-pk-panel').innerHTML='';id('reg-suspend-pk-panel').style.display='none';}}
   recalcReg();
 }
@@ -1634,11 +1696,11 @@ function onTurnoChange(){
     labSection.style.display='none';
     id('turno-lab-inherited').style.display='';
     // Auto-set hora
-    if(!editingDayIndex){
+    if(editingDayIndex===null){
       id('r-hora').value=turno==='tarde'?'14:00':'22:00';
     }
     // Set diaArm badge to match last morning record (same day)
-    if(!editingDayIndex&&activePtId){
+    if(editingDayIndex===null&&activePtId){
       const p=patients.find(x=>x.id===activePtId);
       if(p&&p.days&&p.days.length){
         const lastMorning=[...p.days].reverse().find(d=>d.turno==='manana'||!d.turno);
@@ -1652,7 +1714,7 @@ function onTurnoChange(){
     labSection.style.display='';
     id('turno-lab-inherited').style.display='none';
     // Mañana: update badge — next new ARM day
-    if(!editingDayIndex&&activePtId){
+    if(editingDayIndex===null&&activePtId){
       const p=patients.find(x=>x.id===activePtId);
       if(p){
         const morningCount=(p.days||[]).filter(d=>d.turno==='manana'||!d.turno).length;
@@ -1918,6 +1980,16 @@ function calcBNMDilution(){
 // =====================================================
 // RECALC — Core engine
 // =====================================================
+function updateHoursHint(p,exp,horas){
+  const h=id('r-mida-h-hint'); if(!h) return;
+  const viejo=(p.days||[]).some(d=>d.horasModo!=='registro'&&Number(d.horas)>0);
+  const pasa=exp.desdePrevio!==null&&horas>exp.desdePrevio+1;
+  let t=exp.desdePrevio!==null?`Pasaron ${exp.desdePrevio.toFixed(1)} h desde el registro anterior. `:'Horas con la infusión activa. ';
+  t+=`Acumulado: ${exp.horas} h.`;
+  if(pasa) t+=' ⚠ Cargaste más horas que las transcurridas.';
+  if(viejo) t+=' ⚠ Hay registros viejos que pudieron cargarse con el acumulado: revisalos y volvé a guardarlos.';
+  h.textContent=t; h.style.color=pasa||viejo?'var(--red)':'';
+}
 function recalcReg(){
   if(!activePtId) return; const p=patients.find(x=>x.id===activePtId); if(!p) return;
   const midaMg=g('r-mida-mg')||120,midaMl=g('r-mida-ml')||100,mlh=g('r-mida-mlh'),horas=g('r-mida-h');
@@ -1939,12 +2011,14 @@ function recalcReg(){
   const conc=midaMg/midaMl;
   const dosis=mlh>0?(conc*mlh)/pd:0;
   const acum=dosis*horas;
+  const exp=exposureForDraft(p,{diaArm:getCurrentDiaArmForForm(p),turno,fechaHora:`${gs('r-fecha')||nowDateStr()}T${gs('r-hora')||nowTimeStr()}`,horas,acum},editingDayIndex);
+  updateHoursHint(p,exp,horas);
   const ff=alb>0?freeFrac(alb):0;
   const ffRef=alb>0?freeFracRefined(alb,pcr):0;
   const bioDose=ffRef>0?dosis*(ffRef/3.0):0;
   const egfr=calcEGFR(age,sex,creat);
   const norepiDose=g('r-norepi');
-  const data={mlh,midaMg,midaMl,horas,alb,child,cyp,creat,pcr,temp,norepiDose,aki,renalBase:p.renalBase||'normal'};
+  const data={mlh,midaMg,midaMl,horas,alb,child,cyp,creat,pcr,temp,norepiDose,aki,renalBase:p.renalBase||'normal',horasAcum:exp.horas,cargaAcum:exp.carga};
   const mira=calcMIRA(data,peso,age,sex,talla);
   const iram=calcIRAM(data,peso,talla,sex);
   const mCol=miraColor(mira);
@@ -1956,14 +2030,8 @@ function recalcReg(){
   if(bmi>=30&&dosis>0){ id('reg-dose-unit').textContent=`mg/kg/h (ABW ${pd}kg)`; }
   else { id('reg-dose-unit').textContent='mg/kg/h'; }
   id('reg-acum').textContent=acum>0?acum.toFixed(2):'—';
-  // Acumulada total: Σ de todos los días previos + registro actual
-  const prevDays=(p.days||[]);
-  let prevAcum=0;
-  for(let i=0;i<prevDays.length;i++){
-    if(editingDayIndex!==null&&i===editingDayIndex) continue; // no sumar el día que estamos editando
-    prevAcum+=(prevDays[i].acum||0);
-  }
-  const acumTotal=prevAcum+acum;
+  // Acumulada: registros anteriores + el actual
+  const acumTotal=exp.carga;
   id('reg-acum-total').textContent=acumTotal>0?acumTotal.toFixed(2):'—';
   id('reg-acum-total').style.color=acumTotal>5?'var(--red)':acumTotal>2?'var(--amber)':'var(--green)';
   if(egfr>0){
@@ -2009,7 +2077,7 @@ function recalcReg(){
   // MIRA
   id('reg-mira-num').textContent=mira; id('reg-mira-num').style.color=mCol;
   id('reg-mira-bar').style.width=(mira/24*100)+'%'; id('reg-mira-bar').style.background=mCol;
-  id('reg-mira-badge').className='badge '+miraClass(mira); id('reg-mira-badge').textContent='MIRA '+mira+' · '+miraRisk(mira);
+  id('reg-mira-badge').className='badge '+miraClass(mira); const faltan=miraMissing(data); id('reg-mira-badge').textContent='MIRA '+mira+' · '+miraRisk(mira)+(faltan.length?' · incompleto':'');
 
   // IRAM
   id('reg-iram').textContent=iram===null?'—':iram.toFixed(1);
@@ -2033,6 +2101,7 @@ function recalcReg(){
   if(acumTotal>5) alerts+=`<div class="alert danger"><span class="alert-icon">⚠</span><div><strong>Carga total acumulada ${acumTotal.toFixed(2)} mg/kg:</strong> Exposición prolongada. Considerar despertar diario y plan de destete. Riesgo de despertar prolongado y abstinencia [ref 3,26].</div></div>`;
   else if(acumTotal>2) alerts+=`<div class="alert warn"><span class="alert-icon">📈</span><div><strong>Carga total acumulada ${acumTotal.toFixed(2)} mg/kg:</strong> Acumulación progresiva. Monitorear respuesta y considerar reducción gradual [ref 3].</div></div>`;
   if(cyp==='strong') alerts+=`<div class="alert danger"><span class="alert-icon">⚡</span><div><strong>Inhibidor CYP3A4 fuerte:</strong> Niveles de midazolam pueden aumentar 70-90%. Considerar reducción [ref 9,10].</div></div>`;
+  if(faltan.length) alerts+=`<div class="alert warn"><span class="alert-icon">❔</span><div><strong>Puntaje incompleto.</strong> Falta: ${faltan.join(', ')}. Lo que falta no suma puntos, así que el riesgo real puede ser mayor.</div></div>`;
   if(iram===null) alerts+=`<div class="alert info"><span class="alert-icon">ℹ</span><div><strong>IRAM incompleto:</strong> Falta albúmina y/o PCR.</div></div>`;
   // BPS / CAM-ICU / Vasopressor alerts
   const bpsVal=g('r-bps');
@@ -2077,9 +2146,9 @@ function recalcReg(){
   renderBNMComputed(pd);
   if(typeof calcSOFA2==='function') calcSOFA2();
   renderOpioidWeanPlans();
-  renderMidazolamWeanFromForm({mlh,horas,alb,pcr,cyp,temp,rass:parseFloat(gs('r-rass')||0),rassObj:parseFloat(gs('r-rass-obj')||0),mira,iram});
-  if(gs('r-suspend')==='si') renderSuspensionAssessment({mlh,horas,alb,pcr,cyp,temp,rass:parseFloat(gs('r-rass')||0),rassObj:parseFloat(gs('r-rass-obj')||0),mira,iram});
-  renderAIAdvice(p,{dayCount:(p.days||[]).length+1,mlh,horas,alb,pcr,creat,child,cyp,temp,rass:parseFloat(gs('r-rass')||0),rassObj:parseFloat(gs('r-rass-obj')||0),mira,iram});
+  renderMidazolamWeanFromForm({faltan,mlh,horas:exp.horas,alb,pcr,cyp,temp,rass:numOrNull('r-rass'),rassObj:numOrNull('r-rass-obj'),mira,iram});
+  if(gs('r-suspend')==='si') renderSuspensionAssessment({faltan,mlh,horas,alb,pcr,cyp,temp,rass:numOrNull('r-rass'),rassObj:numOrNull('r-rass-obj'),mira,iram});
+  renderAIAdvice(p,{dayCount:(p.days||[]).length+1,mlh,horas,alb,pcr,creat,child,cyp,temp,rass:numOrNull('r-rass'),rassObj:numOrNull('r-rass-obj'),mira,iram});
 }
 
 // =====================================================
@@ -2125,21 +2194,51 @@ function renderAnalgesiaComputed(peso){
 // SOFA-2 (Ranzani et al, JAMA 2025) · control c/48h
 // =====================================================
 function toggleSofa2(){const f=id('sofa2-fields'),ic=id('sofa2-toggle-icon');if(!f)return;const open=f.style.display==='none';f.style.display=open?'':'none';ic.textContent=open?'－':'＋';}
-function _sofa2Resp(){
-  const fio2=parseFloat(id('r-sofa-fio2').value)||0,pao2=parseFloat(id('r-sofa-pao2').value)||0,spo2=parseFloat(id('r-sofa-spo2').value)||0;
-  const sup=id('r-sofa-resp-support').value,adv=(sup&&sup!=='no');
-  let ratio=null,kind='';
-  if(pao2>0&&fio2>0){ratio=pao2/(fio2/100);kind='P/F';}
-  else if(spo2>0&&fio2>0){ratio=(spo2/(fio2/100)-64)/0.84;kind='S/F→P/F';}
-  if(ratio===null)return {score:null,ratio:null,kind:''};
-  let s; if(ratio>=400)s=0; else if(ratio>=300)s=1; else if(ratio>150)s=2; else s=adv?(ratio<=75?4:3):2;
-  return {score:s,ratio:Math.round(ratio),kind};
+// Cortes: Tabla 2 de Ranzani et al, JAMA 2025;334(23):2090-2103. PMID 41159833. DOI 10.1001/jama.2025.20516
+// Funciones puras: null = dato faltante (no se asume normal).
+function sofa2Resp(x){
+  if(x.support==='ecmovv') return {score:4,ratio:null,kind:''};
+  const adv=!!x.support&&x.support!=='no';
+  let ratio=null,kind='',cut=null;
+  if(x.pao2>0&&x.fio2>0){ratio=x.pao2/(x.fio2/100);kind='P/F';cut=[300,225,150,75];}
+  else if(x.spo2>0&&x.spo2<98&&x.fio2>0){ratio=x.spo2/(x.fio2/100);kind='S/F';cut=[300,250,200,120];}
+  if(ratio===null) return {score:null,ratio:null,kind:''};
+  let sc=ratio<=cut[3]?4:ratio<=cut[2]?3:ratio<=cut[1]?2:ratio<=cut[0]?1:0;
+  if(!adv) sc=Math.min(sc,2); // sin soporte ventilatorio avanzado el maximo es 2
+  return {score:sc,ratio:Math.round(ratio),kind};
 }
-function _sofa2Cardio(){const na=parseFloat(id('r-norepi').value)||0,pam=parseFloat(id('r-sofa-pam').value)||0,mcs=id('r-sofa-mcs').value==='si';if(mcs||na>0.4)return 4;if(na>0.2)return 3;if(na>0)return 2;if(pam>0&&pam<70)return 1;return 0;}
-function _sofa2Coag(){const p=parseFloat(id('r-sofa-plaq').value);if(isNaN(p)||p<=0)return null;if(p<=20)return 4;if(p<=50)return 3;if(p<=100)return 2;if(p<=150)return 1;return 0;}
-function _sofa2Liver(){const b=parseFloat(id('r-bili').value);if(isNaN(b)||b<=0)return null;if(b>12)return 4;if(b>=6)return 3;if(b>=2)return 2;if(b>=1.2)return 1;return 0;}
-function _sofa2Neuro(){const g=parseFloat(id('r-sofa-gcs').value);const del=id('r-sofa-delirium').value==='si';if(isNaN(g)||g<3)return del?1:null;let s;if(g>=15)s=0;else if(g>=13)s=1;else if(g>=10)s=2;else if(g>=6)s=3;else s=4;if(del&&s<1)s=1;return s;}
-function _sofa2Renal(){const c=parseFloat(id('r-creat').value);const uoR=id('r-sofa-uo').value;const uo=uoR===''?NaN:parseFloat(uoR);if(id('r-sofa-rrt').value==='si')return 4;let bc=null;if(!isNaN(c)&&c>0){if(c>5)bc=4;else if(c>=3.5)bc=3;else if(c>=2)bc=2;else if(c>=1.2)bc=1;else bc=0;}let bu=null;if(!isNaN(uo)){if(uo<0.3)bu=4;else if(uo<0.5)bu=3;else bu=0;}const v=[bc,bu].filter(x=>x!==null);return v.length?Math.max(...v):null;}
+function sofa2Cardio(x){
+  const na=x.norepi||0,other=(x.vasopressin||0)>0||(x.dobutamine||0)>0;
+  if(x.mcs||na>0.4||(na>0.2&&other)) return 4;
+  if(na>0.2||(na>0&&other)) return 3;
+  if(na>0||other) return 2;
+  if(!(x.pam>0)) return null;
+  return x.pam<70?1:0;
+}
+function sofa2Coag(p){ if(!(p>0)) return null; return p<=50?4:p<=80?3:p<=100?2:p<=150?1:0; }
+function sofa2Liver(b){ if(!(b>0)) return null; return b>12?4:b>6?3:b>3?2:b>1.2?1:0; }
+function sofa2Neuro(g,delirium){
+  if(!(g>=3)) return delirium?1:null;
+  const sc=g>=15?0:g>=13?1:g>=9?2:g>=6?3:4;
+  return delirium?Math.max(sc,1):sc;
+}
+// uo = diuresis media de 24 h (mL/kg/h). La oliguria de 6-12 h (1 punto) no se puede inferir de ese promedio.
+function sofa2Renal(x){
+  if(x.rrt) return 4;
+  const v=[];
+  if(x.creat>0) v.push(x.creat>3.5?3:x.creat>2?2:x.creat>1.2?1:0);
+  if(x.uo!==null&&x.uo!==undefined&&!isNaN(x.uo)) v.push(x.uo<0.3?3:x.uo<0.5?2:0);
+  return v.length?Math.max(...v):null;
+}
+function _sofa2Resp(){return sofa2Resp({fio2:g('r-sofa-fio2'),pao2:g('r-sofa-pao2'),spo2:g('r-sofa-spo2'),support:gs('r-sofa-resp-support')});}
+function _sofa2Cardio(){return sofa2Cardio({norepi:g('r-norepi'),vasopressin:g('r-vasopressin'),dobutamine:g('r-dobu'),pam:g('r-sofa-pam'),mcs:gs('r-sofa-mcs')==='si'});}
+function _sofa2Coag(){return sofa2Coag(g('r-sofa-plaq'));}
+function _sofa2Liver(){return sofa2Liver(g('r-bili'));}
+function _sofa2Neuro(){return sofa2Neuro(g('r-sofa-gcs'),gs('r-sofa-delirium')==='si');}
+function _sofa2Renal(){
+  const p=patients.find(x=>x.id===activePtId);
+  return sofa2Renal({creat:g('r-creat'),uo:gs('r-sofa-uo')===''?null:g('r-sofa-uo'),rrt:gs('r-sofa-rrt')==='si'||gs('r-aki')==='hd'||(p&&p.renalBase==='erc-hd')});
+}
 function calcSOFA2(){
   if(!id('r-sofa2-total'))return;
   const resp=_sofa2Resp();
@@ -2227,6 +2326,7 @@ function buildMidazolamWeanPlan(c){
   if(horas>=72||mira>=12||(iram!==null&&iram>=40)||cyp==='strong'||(alb>0&&alb<2.5)){pct=0.10;interval=12;rationale='Perfil de acumulación alto: taper lento.';}
   else if(horas>=24||mira>=8||(iram!==null&&iram>=15)){pct=0.15;interval=8;rationale='Riesgo intermedio: descenso moderado.';}
   else{pct=0.20;interval=6;rationale='Exposición menor: descenso dinámico posible.';}
+  if((c.faltan||[]).length) rationale+=` Puntaje incompleto, falta: ${c.faltan.join(', ')}.`;
   const steps=[]; let cur=mlh;
   for(let i=0;i<5;i++){const next=+(cur*(1-pct)).toFixed(2);if(next<=0.2){steps.push({stop:true,after:interval*(i+1)});break;}steps.push({rate:next,after:interval*(i+1)});cur=next;}
   return {pct,interval,rationale,currentRate:mlh,nextRate:steps[0]&&!steps[0].stop?steps[0].rate:0,steps};
@@ -2398,6 +2498,8 @@ function renderSuspensionAssessment(c){
   let label='Favorable',cls='success',text='Chance razonable de despertar sin demora.';
   if(score>=6){label='Poco favorable';cls='danger';text='Despertar lento esperable.';}
   else if(score>=3){label='Intermedia';cls='warn';text='Despertar no necesariamente rápido.';}
+  const sinDato=[...(c.faltan||[])]; if(!(pcr>0)) sinDato.push('PCR');
+  if(sinDato.length){ reasons.push('Sin cargar: '+sinDato.join(', ')); if(score<3){label='Sin datos suficientes';cls='info';text='No se puede afirmar que el despertar vaya a ser rápido.';} }
   panel.style.display='';
   panel.innerHTML=`<div class="ai-box"><div class="ai-title">Lectura al suspender</div><div class="alert ${cls}"><span class="alert-icon">⏱</span><div><strong>${label}:</strong> ${text}</div></div><div class="ai-list">${reasons.map(r=>`<div class="ai-item">• ${r}</div>`).join('')}</div></div>`;
   pkPanel.style.display='';
@@ -2425,8 +2527,8 @@ function buildDraftDailyRecord(p,c){
     mlh:Number(c.mlh||0),
     horas:Number(c.horas||0),
     dosis:Number((((Number(gs('r-mida-mg')||0)/Math.max(Number(gs('r-mida-ml')||1),1))*Number(c.mlh||0))/Math.max(getPesoDosis(p),1)).toFixed(4)),
-    rass:Number(c.rass),
-    rassObj:Number(c.rassObj),
+    rass:c.rass,
+    rassObj:c.rassObj,
     bps:g('r-bps')||null,
     camIcu:gs('r-cam-icu')||'',
     propofolDose:g('r-propofol-dose')||0,
@@ -2534,8 +2636,9 @@ function renderAIAdvice(p,c){
   const panel=id('reg-ai-panel');
   if(!panel || !p){ if(panel) panel.style.display='none'; return; }
   const items=[]; let tone='info';
-  const dR=(Number(c.rass||0)-Number(c.rassObj||0));
-  if(dR<=-2){items.push('Sedación más profunda que el objetivo.');tone='warn';}
+  const dR=Number.isFinite(c.rass)&&Number.isFinite(c.rassObj)?c.rass-c.rassObj:NaN;
+  if(Number.isNaN(dR)) items.push('Falta el RASS observado u objetivo: no se puede evaluar la sedación.');
+  else if(dR<=-2){items.push('Sedación más profunda que el objetivo.');tone='warn';}
   else if(dR>=2){items.push('Sedación insuficiente vs objetivo.');tone='danger';}
   else{items.push('RASS cerca del objetivo.');tone='success';}
   if(c.mira>=12||(c.iram!==null&&c.iram>=40)){items.push('Riesgo alto de acumulación.');tone='danger';}
@@ -2589,7 +2692,7 @@ function renderDayLog(p){
     const bDelta=d.balanceDelta;
     const bDeltaStr=bDelta!==null&&bDelta!==undefined?((bDelta>=0?'+':'')+bDelta):'—';
     const bDeltaCol=bDelta===null||bDelta===undefined?'var(--ink2)':bDelta>2000?'var(--red)':bDelta>0?'var(--amber)':bDelta<-1000?'var(--accent)':'var(--green)';
-    return `<tr><td>${d.diaArm||'—'}</td><td style="font-size:8px;color:var(--ink3)">${turnoLabel(d.turno)}</td><td title="${recordTypeLabel(d.recordType)}" style="font-size:8px;color:var(--ink3)">${recordTypeShort(d.recordType)}</td><td>${formatDT(d.fechaHora||'')}</td><td>${d.mlh?.toFixed?d.mlh.toFixed(1):'—'}</td><td>${d.dosis?.toFixed?d.dosis.toFixed(3):'—'}</td><td>${d.acum?.toFixed?d.acum.toFixed(2):'—'}</td><td style="font-weight:600;color:${(d.acumTotal||0)>5?'var(--red)':(d.acumTotal||0)>2?'var(--amber)':'var(--ink2)'}">${d.acumTotal?.toFixed?d.acumTotal.toFixed(2):'—'}</td><td><span class="badge ${miraClass(d.mira||0)}" style="font-size:8px">${d.mira??'—'}</span></td><td>${d.iram===null||d.iram===undefined?'—':(d.iram.toFixed?d.iram.toFixed(1):d.iram)}</td><td>${d.rass??'—'}</td><td>${d.bps||'—'}</td><td style="color:${balCol}">${balStr}</td><td style="font-weight:600;color:${bDeltaCol}">${bDeltaStr}</td><td><button class="btn btn-secondary btn-sm" onclick="loadDayForEdit(${i})" title="Editar">✎</button></td></tr>`;
+    return `<tr><td>${d.diaArm||'—'}</td><td style="font-size:8px;color:var(--ink3)">${turnoLabel(d.turno)}</td><td title="${recordTypeLabel(d.recordType)}" style="font-size:8px;color:var(--ink3)">${recordTypeShort(d.recordType)}</td><td>${formatDT(d.fechaHora||'')}</td><td>${d.mlh?.toFixed?d.mlh.toFixed(1):'—'}</td><td>${d.dosis?.toFixed?d.dosis.toFixed(3):'—'}</td><td>${d.acum?.toFixed?d.acum.toFixed(2):'—'}</td><td style="font-weight:600;color:${(d.acumTotal||0)>5?'var(--red)':(d.acumTotal||0)>2?'var(--amber)':'var(--ink2)'}">${d.acumTotal?.toFixed?d.acumTotal.toFixed(2):'—'}</td><td><span class="badge ${miraClass(d.mira||0)}" style="font-size:8px">${d.mira??'—'}${miraMark(d)}</span></td><td>${d.iram===null||d.iram===undefined?'—':(d.iram.toFixed?d.iram.toFixed(1):d.iram)}</td><td>${d.rass??'—'}</td><td>${d.bps||'—'}</td><td style="color:${balCol}">${balStr}</td><td style="font-weight:600;color:${bDeltaCol}">${bDeltaStr}</td><td><button class="btn btn-secondary btn-sm" onclick="loadDayForEdit(${i})" title="Editar">✎</button></td></tr>`;
   }).join('');
 }
 
@@ -2616,6 +2719,9 @@ function saveDay(){
   const diaExp=parseInt(gs('r-dia-exp')||String(diaArm),10)||diaArm;
   const fecha=gs('r-fecha')||nowDateStr(),hora=gs('r-hora')||nowTimeStr(),fechaHora=`${fecha}T${hora}`;
   const midaMg=g('r-mida-mg')||120,midaMl=g('r-mida-ml')||100,mlh=g('r-mida-mlh'),horas=g('r-mida-h');
+  if(gs('r-mida-mlh')===''&&horas>0){ alert('Cargaste horas de midazolam sin la velocidad. Completá los ml/h.'); id('r-mida-mlh').focus(); return; }
+  // Sin horas, la exposición quedaría subestimada sin aviso
+  if(mlh>0&&gs('r-mida-h')===''){ alert('Faltan las horas de midazolam desde el registro anterior. Si no estuvo activo, cargá 0.'); id('r-mida-h').focus(); return; }
   const recordType=gs('r-record-type')||'completo';
   const missingReason=gs('r-missing-reason')||'no_aplica';
   const dataSource=gs('r-data-source')||'directa';
@@ -2626,24 +2732,22 @@ function saveDay(){
     const labs=getMorningLabs(p,diaArm);
     if(labs){alb=labs.alb||alb;pcr=labs.pcr||pcr;creat=labs.creat||creat;bili=labs.bili||bili;temp=labs.temp||temp;child=labs.child||child;cyp=labs.cyp||cyp;aki=labs.aki||aki;}
   }
-  const rass=parseFloat(gs('r-rass')||0),rassObj=parseFloat(gs('r-rass-obj')||0);
+  const rass=numOrNull('r-rass'),rassObj=numOrNull('r-rass-obj');
   const pd=getPesoDosis(p);
   const conc=midaMg/midaMl,dosis=mlh>0?(conc*mlh)/pd:0,acum=dosis*horas;
+  const exp=exposureForDraft(p,{diaArm,turno,fechaHora,horas,acum},isEdit?editingDayIndex:null);
+  if(exp.desdePrevio!==null&&horas>exp.desdePrevio+1&&!confirm(`Cargaste ${horas} h, pero pasaron ${exp.desdePrevio.toFixed(1)} h desde el registro anterior. Van solo las horas de este registro, no el acumulado. ¿Guardar igual?`)) return;
   const ff=alb>0?freeFrac(alb):0;
   const ffRef=alb>0?freeFracRefined(alb,pcr):0;
   const bioDose=ffRef>0?dosis*(ffRef/3.0):0;
   const norepiSave=g('r-norepi')||0;
-  const data={mlh,midaMg,midaMl,horas,alb,child,cyp,creat,pcr,temp,norepiDose:norepiSave,aki,renalBase:p.renalBase||'normal'};
+  const data={mlh,midaMg,midaMl,horas,alb,child,cyp,creat,pcr,temp,norepiDose:norepiSave,aki,renalBase:p.renalBase||'normal',horasAcum:exp.horas,cargaAcum:exp.carga};
   const mira=calcMIRA(data,p.peso,p.edad,p.sexo,p.talla);
   const iram=calcIRAM(data,p.peso,p.talla,p.sexo);
   const egfr=calcEGFR(p.edad,p.sexo,creat);
-  // Acumulada total: Σ todos los días previos + hoy
-  let prevAcumSave=0;
-  for(let i=0;i<(p.days||[]).length;i++){
-    if(isEdit&&i===editingDayIndex) continue;
-    prevAcumSave+=((p.days[i].acum)||0);
-  }
-  const acumTotal=prevAcumSave+acum;
+  const acumTotal=exp.carga;
+  const sinCargar=[...(rass===null?['RASS observado']:[]),...(rassObj===null?['RASS objetivo']:[]),...(pcr>0?[]:['PCR']),...miraMissing(data)];
+  if(recordType==='completo'&&sinCargar.length&&!confirm(`Falta cargar: ${sinCargar.join(', ')}.\n\nSe guardará como "sin dato". ¿Guardar igual?`)) return;
 
   const fentaMg=g('r-fenta-mg'),fentaMl=g('r-fenta-ml')||250,fentaMlh=g('r-fenta-mlh'),fentaHours=g('r-fenta-hours'),fentaDias=fentaHours/24;
   const remiMg=g('r-remi-mg'),remiMl=g('r-remi-ml')||100,remiMlh=g('r-remi-mlh'),remiHours=g('r-remi-hours'),remiDias=remiHours/24;
@@ -2654,11 +2758,11 @@ function saveDay(){
   const dexDose=dexMlh>0&&dexMg>0?((dexMg/dexMl*1000*dexMlh)/pd):0;
 
   const rec={
-    diaArm,diaExp,turno,recordType,missingReason,dataSource,fecha,hora,fechaHora,midaMg,midaMl,mlh,horas,
+    diaArm,diaExp,turno,recordType,missingReason,dataSource,fecha,hora,fechaHora,midaMg,midaMl,mlh,horas,horasModo:'registro',
     dosis:parseFloat(dosis.toFixed(4)),acum:parseFloat(acum.toFixed(3)),acumTotal:parseFloat(acumTotal.toFixed(3)),
-    alb,pcr,creat,bili,temp,child,cyp,aki,
-    ff:parseFloat(ff.toFixed(2)),ffRef:parseFloat(ffRef.toFixed(2)),
-    bioDose:parseFloat(bioDose.toFixed(4)),egfr:parseFloat(egfr.toFixed(0)),
+    alb:alb||null,pcr:pcr||null,creat:creat||null,bili:bili||null,temp:temp||null,child,cyp,aki,
+    ff:parseFloat(ff.toFixed(2))||null,ffRef:parseFloat(ffRef.toFixed(2))||null,
+    bioDose:parseFloat(bioDose.toFixed(4))||null,egfr:parseFloat(egfr.toFixed(0))||null,
     mira,iram:iram===null?null:parseFloat(iram.toFixed(2)),
     rass,rassObj,
     suspend:gs('r-suspend'),suspendTime:gs('r-suspend-time')||'',
@@ -2688,7 +2792,7 @@ function saveDay(){
     outcomeDay:gs('r-outcome')||'activo',nota:id('r-nota').value||''
   };
 
-  const dailyReviewPayload = (turno==='noche') ? buildDailyCourseAnalysis(p,{dayCount:(p.days||[]).length+1,recordType,mlh,horas,alb,pcr,creat,child,cyp,temp,rass:parseFloat(gs('r-rass')||0),rassObj:parseFloat(gs('r-rass-obj')||0),mira,iram}) : null;
+  const dailyReviewPayload = (turno==='noche') ? buildDailyCourseAnalysis(p,{dayCount:(p.days||[]).length+1,recordType,mlh,horas,alb,pcr,creat,child,cyp,temp,rass:numOrNull('r-rass'),rassObj:numOrNull('r-rass-obj'),mira,iram}) : null;
   if(isEdit){
     rec.createdAt=p.days[editingDayIndex].createdAt||Date.now();
     rec.modifiedAt=Date.now();
@@ -2742,7 +2846,7 @@ function renderDB(){
     tbody.innerHTML='<tr><td colspan="35" style="text-align:center;padding:24px;color:var(--ink3)">Este paciente todavía no tiene registros</td></tr>';
     return;
   }
-  tbody.innerHTML=rows.map(d=>`<tr><td style="text-align:left">${p.id}</td><td style="text-align:left">${p.apellido}</td><td>${formatDT(d.fechaHora)}</td><td>${turnoLabel(d.turno)}</td><td>${recordTypeLabel(d.recordType)}</td><td>${missingReasonLabel(d.missingReason)}</td><td>${dataSourceLabel(d.dataSource)}</td><td>${d.diaArm}</td><td>${d.diaExp||'—'}</td><td>${d.mlh??'—'}</td><td>${d.dosis?.toFixed?d.dosis.toFixed(3):'—'}</td><td>${d.horas??'—'}</td><td>${d.acum?.toFixed?d.acum.toFixed(2):'—'}</td><td style="font-weight:600;color:${(d.acumTotal||0)>5?'var(--red)':(d.acumTotal||0)>2?'var(--amber)':'var(--ink2)'}">${d.acumTotal?.toFixed?d.acumTotal.toFixed(2):'—'}</td><td>${d.alb??'—'}</td><td>${d.pcr??'—'}</td><td>${d.creat??'—'}</td><td>${d.temp||'—'}</td><td>${d.child??'—'}</td><td>${d.cyp??'—'}</td><td>${d.ff?.toFixed?d.ff.toFixed(1):'—'}</td><td>${d.ffRef?.toFixed?d.ffRef.toFixed(1):'—'}</td><td>${d.bioDose?.toFixed?d.bioDose.toFixed(4):'—'}</td><td><span class="badge ${miraClass(d.mira||0)}" style="font-size:8px">${d.mira??'—'}</span></td><td>${d.iram===null||d.iram===undefined?'—':d.iram.toFixed(1)}</td><td>${d.rass??'—'}</td><td>${d.bps||'—'}</td><td>${d.camIcu==='positivo'?'<span class="badge high" style="font-size:8px">+</span>':(d.camIcu==='negativo'?'−':'—')}</td><td>${d.norepiDose?d.norepiDose.toFixed(2):'—'}</td><td>${d.balance!==null&&d.balance!==undefined?d.balance:'—'}</td><td>${d.balanceDelta!==null&&d.balanceDelta!==undefined?((d.balanceDelta>=0?'+':'')+d.balanceDelta):'—'}</td><td>${d.suspend==='si'?'Sí':'No'}</td><td>${d.tDespertar??'—'}</td><td>${d.tExtu??'—'}</td><td>${p.outcome}</td></tr>`).join('');
+  tbody.innerHTML=rows.map(d=>`<tr><td style="text-align:left">${p.id}</td><td style="text-align:left">${p.apellido}</td><td>${formatDT(d.fechaHora)}</td><td>${turnoLabel(d.turno)}</td><td>${recordTypeLabel(d.recordType)}</td><td>${missingReasonLabel(d.missingReason)}</td><td>${dataSourceLabel(d.dataSource)}</td><td>${d.diaArm}</td><td>${d.diaExp||'—'}</td><td>${d.mlh??'—'}</td><td>${d.dosis?.toFixed?d.dosis.toFixed(3):'—'}</td><td>${d.horas??'—'}</td><td>${d.acum?.toFixed?d.acum.toFixed(2):'—'}</td><td style="font-weight:600;color:${(d.acumTotal||0)>5?'var(--red)':(d.acumTotal||0)>2?'var(--amber)':'var(--ink2)'}">${d.acumTotal?.toFixed?d.acumTotal.toFixed(2):'—'}</td><td>${d.alb??'—'}</td><td>${d.pcr??'—'}</td><td>${d.creat??'—'}</td><td>${d.temp||'—'}</td><td>${d.child??'—'}</td><td>${d.cyp??'—'}</td><td>${d.ff?.toFixed?d.ff.toFixed(1):'—'}</td><td>${d.ffRef?.toFixed?d.ffRef.toFixed(1):'—'}</td><td>${d.bioDose?.toFixed?d.bioDose.toFixed(4):'—'}</td><td><span class="badge ${miraClass(d.mira||0)}" style="font-size:8px">${d.mira??'—'}${miraMark(d)}</span></td><td>${d.iram===null||d.iram===undefined?'—':d.iram.toFixed(1)}</td><td>${d.rass??'—'}</td><td>${d.bps||'—'}</td><td>${d.camIcu==='positivo'?'<span class="badge high" style="font-size:8px">+</span>':(d.camIcu==='negativo'?'−':'—')}</td><td>${d.norepiDose?d.norepiDose.toFixed(2):'—'}</td><td>${d.balance!==null&&d.balance!==undefined?d.balance:'—'}</td><td>${d.balanceDelta!==null&&d.balanceDelta!==undefined?((d.balanceDelta>=0?'+':'')+d.balanceDelta):'—'}</td><td>${d.suspend==='si'?'Sí':'No'}</td><td>${d.tDespertar??'—'}</td><td>${d.tExtu??'—'}</td><td>${p.outcome}</td></tr>`).join('');
 }
 
 // =====================================================
@@ -2884,7 +2988,7 @@ function aoaPacientes(pts){
   return rows;
 }
 function aoaDiaADia(pts){
-  const rows=[['Study_ID','Investigador','ID','Apellido','Nombre','Sexo','Edad','Peso_kg','Talla_cm','IMC','ABW_kg','Dx','Antec','Child_basal','Renal_basal','CYP_basal','APACHE2','F_ingreso','Elegibilidad','Motivo_elegibilidad','Mida_horas_acum','Fecha','Hora','FechaHora','Turno','Tipo_registro','Motivo_faltante','Fuente_dato','Dia_ARM','Dia_Exp','Mida_mg','Mida_ml','Mida_mlh','Mida_dose','Mida_h','Mida_acum','Mida_acumTotal','Alb','PCR','Creat','Bili','Temp','Child_dia','CYP_dia','AKI','eGFR','FF_clasica','FF_refinada','Bio_dose','MIRA','MIRA_cat','IRAM','IRAM_cat','RASS_obs','RASS_obj','BPS','CAM_ICU','Propofol_mgKgH','Sedacion_tipo','Norepinefrina_mcgKgMin','Vasopresina_UImin','Dobutamina_mcgKgMin','Balance_acum_ml','Horas_desde_ingreso','Balance_delta_ml','Susp_mida','Hora_susp','T_despertar_h','T_extu_h','Extu_ok','GCS_O','GCS_V','GCS_M','GCS_Total','Fenta_mlh','Fenta_mcgKgH','Fenta_dias','Remi_mlh','Remi_mcgKgMin','Remi_dias','Dex_mlh','Dex_mcgKgH','Dex_dias','BNM_drug','BNM_mlh','BNM_mcgKgMin','BNM_horas','BNM_intensidad','BNM_ICUAW_riesgo','Outcome_fila','Outcome_final','Dias_ARM_total','CreatedAt','ModifiedAt','Notas','SOFA2_total','SOFA2_delta_previo','SOFA2_delta_ingreso','SOFA2_Resp','SOFA2_Cardio','SOFA2_Coag','SOFA2_Higado','SOFA2_Neuro','SOFA2_Renal','SOFA_FiO2','SOFA_PaO2','SOFA_SpO2','SOFA_SopResp','SOFA_PAM','SOFA_SopMec','SOFA_Plaq','SOFA_GCS','SOFA_Delirium','SOFA_Diuresis','SOFA_RRT']];
+  const rows=[['Study_ID','Investigador','ID','Apellido','Nombre','Sexo','Edad','Peso_kg','Talla_cm','IMC','ABW_kg','Dx','Antec','Child_basal','Renal_basal','CYP_basal','APACHE2','F_ingreso','Elegibilidad','Motivo_elegibilidad','Mida_horas_acum','Fecha','Hora','FechaHora','Turno','Tipo_registro','Motivo_faltante','Fuente_dato','Dia_ARM','Dia_Exp','Mida_mg','Mida_ml','Mida_mlh','Mida_dose','Mida_h','Mida_acum','Mida_acumTotal','Alb','PCR','Creat','Bili','Temp','Child_dia','CYP_dia','AKI','eGFR','FF_clasica','FF_refinada','Bio_dose','MIRA','MIRA_cat','MIRA_faltantes','IRAM','IRAM_cat','RASS_obs','RASS_obj','BPS','CAM_ICU','Propofol_mgKgH','Sedacion_tipo','Norepinefrina_mcgKgMin','Vasopresina_UImin','Dobutamina_mcgKgMin','Balance_acum_ml','Horas_desde_ingreso','Balance_delta_ml','Susp_mida','Hora_susp','T_despertar_h','T_extu_h','Extu_ok','GCS_O','GCS_V','GCS_M','GCS_Total','Fenta_mlh','Fenta_mcgKgH','Fenta_dias','Remi_mlh','Remi_mcgKgMin','Remi_dias','Dex_mlh','Dex_mcgKgH','Dex_dias','BNM_drug','BNM_mlh','BNM_mcgKgMin','BNM_horas','BNM_intensidad','BNM_ICUAW_riesgo','Outcome_fila','Outcome_final','Dias_ARM_total','CreatedAt','ModifiedAt','Notas','SOFA2_total','SOFA2_delta_previo','SOFA2_delta_ingreso','SOFA2_Resp','SOFA2_Cardio','SOFA2_Coag','SOFA2_Higado','SOFA2_Neuro','SOFA2_Renal','SOFA_FiO2','SOFA_PaO2','SOFA_SpO2','SOFA_SopResp','SOFA_PAM','SOFA_SopMec','SOFA_Plaq','SOFA_GCS','SOFA_Delirium','SOFA_Diuresis','SOFA_RRT']];
   pts.forEach(p=>{
     const bmi=p.talla?Number(calcBMI(p.peso,p.talla).toFixed(1)):'';
     const abw=p.talla?Number(getPesoDosis(p)):'';
@@ -2896,7 +3000,7 @@ function aoaDiaADia(pts){
         d.fecha||'',d.hora||'',d.fechaHora||'',d.turno||'manana',recordTypeLabel(d.recordType),missingReasonLabel(d.missingReason),dataSourceLabel(d.dataSource),d.diaArm,d.diaExp||'',
         d.midaMg,d.midaMl,d.mlh,d.dosis,d.horas,d.acum,d.acumTotal||'',
         d.alb||'',d.pcr||'',d.creat||'',d.bili||'',d.temp||'',d.child,d.cyp,d.aki||'no',d.egfr||'',
-        d.ff,d.ffRef||'',d.bioDose,d.mira,miraRisk(d.mira||0),
+        d.ff,d.ffRef||'',d.bioDose,d.mira,miraRisk(d.mira||0),d.miraFaltan||'',
         d.iram===null?'':d.iram,iramRisk(d.iram),
         d.rass,d.rassObj,
         d.bps||'',d.camIcu||'',d.propofolDose||0,d.sedTipo||'',
@@ -2919,7 +3023,7 @@ function aoaDiaADia(pts){
   return rows;
 }
 function aoaResumen(pts){
-  const rows=[['Study_ID','Investigador','ID','Apellido','Nombre','Sexo','Edad','Peso_kg','Talla_cm','IMC','ABW_kg','Dx','APACHE2','Child_basal','CYP_basal','Elegibilidad','Motivo_elegibilidad','Mida_horas_acum','Dias_ARM','Reg_parciales','Reg_retrospectivos','Reg_sin_laboratorio','MIRA_max','IRAM_max','FF_max','FFref_max','Dosis_max','Acum_max','Acum_total','Alb_min','PCR_max','Creat_max','BPS_max','CAM_ICU_positivo','Norepi_max','Balance_acum_final','Balance_delta_ult','T_despertar_h','T_extu_h','Extu_ok','GCS_post','BNM_max_mcgKgMin','BNM_horas_max','BNM_riesgo_max','Outcome','SOFA2_inicial','SOFA2_max','SOFA2_final','SOFA2_delta_ingreso','SOFA2_delta_previo']];
+  const rows=[['Study_ID','Investigador','ID','Apellido','Nombre','Sexo','Edad','Peso_kg','Talla_cm','IMC','ABW_kg','Dx','APACHE2','Child_basal','CYP_basal','Elegibilidad','Motivo_elegibilidad','Mida_horas_acum','Dias_ARM','Reg_parciales','Reg_retrospectivos','Reg_sin_laboratorio','MIRA_max','MIRA_reg_incompletos','IRAM_max','FF_max','FFref_max','Dosis_max','Acum_max','Acum_total','Alb_min','PCR_max','Creat_max','BPS_max','CAM_ICU_positivo','Norepi_max','Balance_acum_final','Balance_delta_ult','T_despertar_h','T_extu_h','Extu_ok','GCS_post','BNM_max_mcgKgMin','BNM_horas_max','BNM_riesgo_max','Outcome','SOFA2_inicial','SOFA2_max','SOFA2_final','SOFA2_delta_ingreso','SOFA2_delta_previo']];
   pts.forEach(p=>{
     const days=p.days||[];
     const bmi=p.talla?Number(calcBMI(p.peso,p.talla).toFixed(1)):'';
@@ -2935,12 +3039,12 @@ function aoaResumen(pts){
     const parcialN=days.filter(d=>d.recordType==='parcial').length;
     const retroN=days.filter(d=>d.recordType==='retrospectivo').length;
     const sinLabN=days.filter(d=>d.recordType==='sin_laboratorio').length;
-    const acumTotal=days.length?(days[days.length-1].acumTotal||Number(days.reduce((s,d)=>s+(Number(d.acum)||0),0))):'';
+    const acumTotal=days.length?midazolamAccumTotal(p):'';
     const elig=eligibilityStatus(p);
     const sofa=sofaSummary(p);
     rows.push([p.studyId||'',p.investigador||'',p.id,p.apellido,p.nombre,p.sexo,p.edad,p.peso,p.talla||'',bmi,abw,p.diagnostico||'',p.apache||'',p.childBase,p.cypBase,elig.label,elig.reason,Number(elig.hours.toFixed(1)),p.diasArm||days.length,
       parcialN,retroN,sinLabN,
-      mx('mira'),mx('iram'),mx('ff'),mx('ffRef'),mx('dosis'),mx('acum'),acumTotal,
+      mx('mira'),days.filter(d=>d.miraFaltan).length,mx('iram'),mx('ff'),mx('ffRef'),mx('dosis'),mx('acum'),acumTotal,
       mn('alb'),mx('pcr'),mx('creat'),mx('bps'),camPos,mx('norepiDose'),balanceTotal,balanceDeltaLast,
       days.find(d=>d.tDespertar)?.tDespertar||'',days.find(d=>d.tExtu)?.tExtu||'',
       days.find(d=>d.extuOk)?.extuOk||'',gcs,mx('bnmDose'),mx('bnmHours'),days.map(d=>d.bnmWeakRisk).filter(Boolean).slice(-1)[0]||'',p.outcome,sofa.initial,sofa.max,sofa.last,sofa.deltaIngreso,sofa.deltaPrev]);
@@ -2965,7 +3069,7 @@ function buildFinalReportHtml(p){
     <div class="computed-block"><div class="computed-label">SOFA-2</div><div class="computed-val" style="font-size:18px">${s.sofa.max||'—'}</div><div class="computed-unit">${sofaTxt}</div></div>
   </div>
   <div class="grid-2" style="margin-bottom:14px">
-    <div class="export-box"><div class="section-label">// Sedacion y despertar</div><div style="font-size:12px;line-height:1.8;color:var(--ink2)">RASS ultimo: <strong>${s.rassLast||'—'}</strong><br>BPS max: <strong>${s.bpsMax||'—'}</strong><br>CAM-ICU positivo: <strong>${s.camPos}</strong><br>Tiempo a RASS >=0: <strong>${s.tDespertar||'—'} h</strong><br>Tiempo a extubacion: <strong>${s.tExtu||'—'} h</strong></div></div>
+    <div class="export-box"><div class="section-label">// Sedacion y despertar</div><div style="font-size:12px;line-height:1.8;color:var(--ink2)">RASS ultimo: <strong>${s.rassLast===''?'—':s.rassLast}</strong><br>BPS max: <strong>${s.bpsMax||'—'}</strong><br>CAM-ICU positivo: <strong>${s.camPos}</strong><br>Tiempo a RASS >=0: <strong>${s.tDespertar||'—'} h</strong><br>Tiempo a extubacion: <strong>${s.tExtu||'—'} h</strong></div></div>
     <div class="export-box"><div class="section-label">// PK / organos / soporte</div><div style="font-size:12px;line-height:1.8;color:var(--ink2)">Albumina min: <strong>${fmt(s.albMin,1)} g/dL</strong><br>PCR max: <strong>${fmt(s.pcrMax,1)} mg/dL</strong><br>Creatinina max: <strong>${fmt(s.creatMax,1)} mg/dL</strong><br>NAd max: <strong>${fmt(s.norepiMax,2)} mcg/kg/min</strong><br>BNM max: <strong>${fmt(s.bnmMax,3)} mcg/kg/min</strong> · ${s.bnmHoursMax||'—'} h</div></div>
   </div>
   <div class="export-note">Lectura clinica: este resumen es descriptivo y de investigacion. No reemplaza criterio medico ni valida por si solo MIRA/IRAM; sirve para revisar coherencia antes de exportar.</div>`;
@@ -2994,7 +3098,7 @@ function closeAndExport(){
 }
 
 function buildFullCSV(){
-  const h='Study_ID;Investigador;ID;Apellido;Nombre;Sexo;Edad;Peso_kg;Talla_cm;IMC;ABW_kg;Dx;Antec;Child_basal;Renal_basal;CYP_basal;APACHE2;F_ingreso;Elegibilidad;Motivo_elegibilidad;Mida_horas_acum;Fecha;Hora;FechaHora;Turno;Tipo_registro;Motivo_faltante;Fuente_dato;Dia_ARM;Dia_Exp;Mida_mg;Mida_ml;Mida_mlh;Mida_dose;Mida_h;Mida_acum;Mida_acumTotal;Alb;PCR;Creat;Bili;Temp;Child_dia;CYP_dia;AKI;eGFR;FF_clasica;FF_refinada;Bio_dose;MIRA;MIRA_cat;IRAM;IRAM_cat;RASS_obs;RASS_obj;BPS;CAM_ICU;Propofol_mgKgH;Sedacion_tipo;Norepinefrina_mcgKgMin;Vasopresina_UImin;Dobutamina_mcgKgMin;Balance_acum_ml;Horas_desde_ingreso;Balance_delta_ml;Susp_mida;Hora_susp;T_despertar_h;T_extu_h;Extu_ok;GCS_O;GCS_V;GCS_M;GCS_Total;Fenta_mlh;Fenta_mcgKgH;Fenta_dias;Remi_mlh;Remi_mcgKgMin;Remi_dias;Dex_mlh;Dex_mcgKgH;Dex_dias;BNM_drug;BNM_mlh;BNM_mcgKgMin;BNM_horas;BNM_intensidad;BNM_ICUAW_riesgo;Outcome_fila;Outcome_final;Dias_ARM_total;CreatedAt;ModifiedAt;Notas;SOFA2_total;SOFA2_delta_previo;SOFA2_delta_ingreso;SOFA2_Resp;SOFA2_Cardio;SOFA2_Coag;SOFA2_Higado;SOFA2_Neuro;SOFA2_Renal;SOFA_FiO2;SOFA_PaO2;SOFA_SpO2;SOFA_SopResp;SOFA_PAM;SOFA_SopMec;SOFA_Plaq;SOFA_GCS;SOFA_Delirium;SOFA_Diuresis;SOFA_RRT';
+  const h='Study_ID;Investigador;ID;Apellido;Nombre;Sexo;Edad;Peso_kg;Talla_cm;IMC;ABW_kg;Dx;Antec;Child_basal;Renal_basal;CYP_basal;APACHE2;F_ingreso;Elegibilidad;Motivo_elegibilidad;Mida_horas_acum;Fecha;Hora;FechaHora;Turno;Tipo_registro;Motivo_faltante;Fuente_dato;Dia_ARM;Dia_Exp;Mida_mg;Mida_ml;Mida_mlh;Mida_dose;Mida_h;Mida_acum;Mida_acumTotal;Alb;PCR;Creat;Bili;Temp;Child_dia;CYP_dia;AKI;eGFR;FF_clasica;FF_refinada;Bio_dose;MIRA;MIRA_cat;MIRA_faltantes;IRAM;IRAM_cat;RASS_obs;RASS_obj;BPS;CAM_ICU;Propofol_mgKgH;Sedacion_tipo;Norepinefrina_mcgKgMin;Vasopresina_UImin;Dobutamina_mcgKgMin;Balance_acum_ml;Horas_desde_ingreso;Balance_delta_ml;Susp_mida;Hora_susp;T_despertar_h;T_extu_h;Extu_ok;GCS_O;GCS_V;GCS_M;GCS_Total;Fenta_mlh;Fenta_mcgKgH;Fenta_dias;Remi_mlh;Remi_mcgKgMin;Remi_dias;Dex_mlh;Dex_mcgKgH;Dex_dias;BNM_drug;BNM_mlh;BNM_mcgKgMin;BNM_horas;BNM_intensidad;BNM_ICUAW_riesgo;Outcome_fila;Outcome_final;Dias_ARM_total;CreatedAt;ModifiedAt;Notas;SOFA2_total;SOFA2_delta_previo;SOFA2_delta_ingreso;SOFA2_Resp;SOFA2_Cardio;SOFA2_Coag;SOFA2_Higado;SOFA2_Neuro;SOFA2_Renal;SOFA_FiO2;SOFA_PaO2;SOFA_SpO2;SOFA_SopResp;SOFA_PAM;SOFA_SopMec;SOFA_Plaq;SOFA_GCS;SOFA_Delirium;SOFA_Diuresis;SOFA_RRT';
   const rows=patients.flatMap(p=>{
     const bmi=p.talla?calcBMI(p.peso,p.talla).toFixed(1):'';
     const abw=p.talla?getPesoDosis(p):'';
@@ -3006,7 +3110,7 @@ function buildFullCSV(){
       d.fecha||'',d.hora||'',d.fechaHora||'',d.turno||'manana',recordTypeLabel(d.recordType),missingReasonLabel(d.missingReason),dataSourceLabel(d.dataSource),d.diaArm,d.diaExp||'',
       d.midaMg,d.midaMl,d.mlh,d.dosis,d.horas,d.acum,d.acumTotal||'',
       d.alb||'',d.pcr||'',d.creat||'',d.bili||'',d.temp||'',d.child,d.cyp,d.aki||'no',d.egfr||'',
-      d.ff,d.ffRef||'',d.bioDose,d.mira,miraRisk(d.mira||0),
+      d.ff,d.ffRef||'',d.bioDose,d.mira,miraRisk(d.mira||0),d.miraFaltan||'',
       d.iram===null?'':d.iram,iramRisk(d.iram),
       d.rass,d.rassObj,
       d.bps||'',d.camIcu||'',d.propofolDose||0,d.sedTipo||'',
@@ -3028,7 +3132,7 @@ function buildFullCSV(){
   return h+'\n'+rows.join('\n');
 }
 function buildPerPtCSV(){
-  const h='Study_ID;Investigador;ID;Apellido;Nombre;Sexo;Edad;Peso_kg;Talla_cm;IMC;ABW_kg;Dx;APACHE2;Child_basal;CYP_basal;Elegibilidad;Motivo_elegibilidad;Mida_horas_acum;Dias_ARM;Reg_parciales;Reg_retrospectivos;Reg_sin_laboratorio;MIRA_max;IRAM_max;FF_max;FFref_max;Dosis_max;Acum_max;Acum_total;Alb_min;PCR_max;Creat_max;BPS_max;CAM_ICU_positivo;Norepi_max;Balance_acum_final;Balance_delta_ult;T_despertar_h;T_extu_h;Extu_ok;GCS_post;BNM_max_mcgKgMin;BNM_horas_max;BNM_riesgo_max;Outcome;SOFA2_inicial;SOFA2_max;SOFA2_final;SOFA2_delta_ingreso;SOFA2_delta_previo';
+  const h='Study_ID;Investigador;ID;Apellido;Nombre;Sexo;Edad;Peso_kg;Talla_cm;IMC;ABW_kg;Dx;APACHE2;Child_basal;CYP_basal;Elegibilidad;Motivo_elegibilidad;Mida_horas_acum;Dias_ARM;Reg_parciales;Reg_retrospectivos;Reg_sin_laboratorio;MIRA_max;MIRA_reg_incompletos;IRAM_max;FF_max;FFref_max;Dosis_max;Acum_max;Acum_total;Alb_min;PCR_max;Creat_max;BPS_max;CAM_ICU_positivo;Norepi_max;Balance_acum_final;Balance_delta_ult;T_despertar_h;T_extu_h;Extu_ok;GCS_post;BNM_max_mcgKgMin;BNM_horas_max;BNM_riesgo_max;Outcome;SOFA2_inicial;SOFA2_max;SOFA2_final;SOFA2_delta_ingreso;SOFA2_delta_previo';
   const rows=patients.map(p=>{
     const days=p.days||[];
     const bmi=p.talla?calcBMI(p.peso,p.talla).toFixed(1):'';
@@ -3050,9 +3154,9 @@ function buildPerPtCSV(){
     const sofa=sofaSummary(p);
     return [p.studyId||'',`"${p.investigador||''}"`,p.id,`"${p.apellido}"`,`"${p.nombre}"`,p.sexo,p.edad,p.peso,p.talla||'',bmi,abw,`"${p.diagnostico||''}"`,p.apache||'',p.childBase,p.cypBase,elig.label,`"${elig.reason}"`,Number(elig.hours.toFixed(1)),p.diasArm||days.length,
       parcialN,retroN,sinLabN,
-      mx('mira'),mx('iram')!==''?Number(mx('iram')).toFixed(1):'',mx('ff')!==''?Number(mx('ff')).toFixed(1):'',mx('ffRef')!==''?Number(mx('ffRef')).toFixed(1):'',
+      mx('mira'),days.filter(d=>d.miraFaltan).length,mx('iram')!==''?Number(mx('iram')).toFixed(1):'',mx('ff')!==''?Number(mx('ff')).toFixed(1):'',mx('ffRef')!==''?Number(mx('ffRef')).toFixed(1):'',
       mx('dosis')!==''?Number(mx('dosis')).toFixed(3):'',mx('acum')!==''?Number(mx('acum')).toFixed(2):'',
-      days.length?days[days.length-1].acumTotal||Number(days.reduce((s,d)=>s+(Number(d.acum)||0),0)).toFixed(3):'',
+      days.length?midazolamAccumTotal(p).toFixed(3):'',
       mn('alb')!==''?Number(mn('alb')).toFixed(1):'',mx('pcr')!==''?mx('pcr'):'',mx('creat')!==''?Number(mx('creat')).toFixed(1):'',
       bpsMax!==''?bpsMax:'',camPos,norepiMax!==''?Number(norepiMax).toFixed(2):'',balanceTotal,balanceDeltaLast,
       days.find(d=>d.tDespertar)?.tDespertar||'',days.find(d=>d.tExtu)?.tExtu||'',
@@ -3064,7 +3168,7 @@ function buildPerPtCSV(){
 
 // CSV pseudonimizado para publicación/tesis: usa Study_ID, sin nombre/apellido/notas
 function buildPseudoCSV(){
-  const h='Study_ID;Investigador;Sexo;Edad;Peso_kg;Talla_cm;IMC;ABW_kg;Child_basal;Renal_basal;CYP_basal;APACHE2;Elegibilidad;Motivo_elegibilidad;Mida_horas_acum;Fecha;Turno;Tipo_registro;Motivo_faltante;Fuente_dato;Dia_ARM;Dia_Exp;Mida_mlh;Mida_dose;Mida_h;Mida_acum;Mida_acumTotal;Alb;PCR;Creat;Bili;Temp;Child_dia;CYP_dia;AKI;eGFR;FF_clasica;FF_refinada;Bio_dose;MIRA;MIRA_cat;IRAM;IRAM_cat;RASS_obs;RASS_obj;BPS;CAM_ICU;Propofol_mgKgH;Sedacion_tipo;Norepinefrina_mcgKgMin;Vasopresina_UImin;Dobutamina_mcgKgMin;Balance_acum_ml;Horas_desde_ingreso;Balance_delta_ml;Susp_mida;T_despertar_h;T_extu_h;Extu_ok;GCS_Total;Fenta_mcgKgH;Fenta_dias;Remi_mcgKgMin;Remi_dias;Dex_mcgKgH;Dex_dias;BNM_drug;BNM_mcgKgMin;BNM_horas;BNM_intensidad;BNM_ICUAW_riesgo;Outcome;SOFA2_total;SOFA2_delta_previo;SOFA2_delta_ingreso;SOFA2_Resp;SOFA2_Cardio;SOFA2_Coag;SOFA2_Higado;SOFA2_Neuro;SOFA2_Renal';
+  const h='Study_ID;Investigador;Sexo;Edad;Peso_kg;Talla_cm;IMC;ABW_kg;Child_basal;Renal_basal;CYP_basal;APACHE2;Elegibilidad;Motivo_elegibilidad;Mida_horas_acum;Fecha;Turno;Tipo_registro;Motivo_faltante;Fuente_dato;Dia_ARM;Dia_Exp;Mida_mlh;Mida_dose;Mida_h;Mida_acum;Mida_acumTotal;Alb;PCR;Creat;Bili;Temp;Child_dia;CYP_dia;AKI;eGFR;FF_clasica;FF_refinada;Bio_dose;MIRA;MIRA_cat;MIRA_faltantes;IRAM;IRAM_cat;RASS_obs;RASS_obj;BPS;CAM_ICU;Propofol_mgKgH;Sedacion_tipo;Norepinefrina_mcgKgMin;Vasopresina_UImin;Dobutamina_mcgKgMin;Balance_acum_ml;Horas_desde_ingreso;Balance_delta_ml;Susp_mida;T_despertar_h;T_extu_h;Extu_ok;GCS_Total;Fenta_mcgKgH;Fenta_dias;Remi_mcgKgMin;Remi_dias;Dex_mcgKgH;Dex_dias;BNM_drug;BNM_mcgKgMin;BNM_horas;BNM_intensidad;BNM_ICUAW_riesgo;Outcome;SOFA2_total;SOFA2_delta_previo;SOFA2_delta_ingreso;SOFA2_Resp;SOFA2_Cardio;SOFA2_Coag;SOFA2_Higado;SOFA2_Neuro;SOFA2_Renal';
   const rows=patients.flatMap(p=>{
     const bmi=p.talla?calcBMI(p.peso,p.talla).toFixed(1):'';
     const abw=p.talla?getPesoDosis(p):'';
@@ -3075,7 +3179,7 @@ function buildPseudoCSV(){
       d.fecha||'',d.turno||'manana',recordTypeLabel(d.recordType),missingReasonLabel(d.missingReason),dataSourceLabel(d.dataSource),d.diaArm,d.diaExp||'',
       d.mlh,d.dosis,d.horas,d.acum,d.acumTotal||'',
       d.alb||'',d.pcr||'',d.creat||'',d.bili||'',d.temp||'',d.child,d.cyp,d.aki||'no',d.egfr||'',
-      d.ff,d.ffRef||'',d.bioDose,d.mira,miraRisk(d.mira||0),
+      d.ff,d.ffRef||'',d.bioDose,d.mira,miraRisk(d.mira||0),d.miraFaltan||'',
       d.iram===null?'':d.iram,iramRisk(d.iram),
       d.rass,d.rassObj,
       d.bps||'',d.camIcu||'',d.propofolDose||0,d.sedTipo||'',
@@ -3260,61 +3364,95 @@ function closeTutorial(){ id('modal-tutorial').style.display='none'; }
 // SELF-TESTS
 // =====================================================
 function runSelfTests(){
+  const fails=[]; const check=(c,m)=>{ if(!c){ fails.push(m); console.error('Self-test:',m); } };
   try{
-    console.assert(miraRisk(3)==='Bajo','MIRA bajo');
-    console.assert(miraRisk(9)==='Alto','MIRA alto');
-    console.assert(miraRisk(14)==='Severo','MIRA severo');
-    console.assert(iramRisk(null)==='Incompleto','IRAM null');
-    console.assert(classifyAnalgesiaLevel('fenta',2.0).label==='Habitual','Fenta habitual');
-    console.assert(classifyAnalgesiaLevel('remi',0.25).label==='Alta','Remi alta');
+    check(miraRisk(3)==='Bajo','MIRA bajo');
+    check(miraRisk(9)==='Alto','MIRA alto');
+    check(miraRisk(14)==='Severo','MIRA severo');
+    check(iramRisk(null)==='Incompleto','IRAM null');
+    check(classifyAnalgesiaLevel('fenta',2.0).label==='Habitual','Fenta habitual');
+    check(classifyAnalgesiaLevel('remi',0.25).label==='Alta','Remi alta');
     // Free fraction tests
-    const ff1=freeFrac(4.0); console.assert(Math.abs(ff1-3.0)<0.01,'FF normal ~3%');
-    const ff2=freeFrac(2.0); console.assert(ff2>5.5&&ff2<6.5,'FF hypoalb >5.5%');
+    const ff1=freeFrac(4.0); check(Math.abs(ff1-3.0)<0.01,'FF normal ~3%');
+    const ff2=freeFrac(2.0); check(ff2>5.5&&ff2<6.5,'FF hypoalb >5.5%');
     // Logarithmic AAG model [ref 30]: FF = (4/Alb)*3*max(1/(1+0.15*ln(1+PCR)),0.45)
     // Normal: Alb 4.0, PCR 0.5 → albF=1, aag=1/(1+0.15*ln(1.5))=1/(1+0.0608)≈0.943 → FF≈2.83
-    const ffr1=freeFracRefined(4.0,0.5); console.assert(ffr1>2.7&&ffr1<2.95,'FFref normal ~2.83%');
+    const ffr1=freeFracRefined(4.0,0.5); check(ffr1>2.7&&ffr1<2.95,'FFref normal ~2.83%');
     // Alb 2.0, PCR 20 → albF=2, aag=1/(1+0.15*ln(21))=1/(1+0.457)≈0.686 → FF≈4.12
-    const ffr2=freeFracRefined(2.0,20); console.assert(ffr2<ff2,'FFref < FF classic when PCR high');
-    console.assert(ffr2>3.9&&ffr2<4.4,'FFref Alb2/PCR20 ~4.1%');
+    const ffr2=freeFracRefined(2.0,20); check(ffr2<ff2,'FFref < FF classic when PCR high');
+    check(ffr2>3.9&&ffr2<4.4,'FFref Alb2/PCR20 ~4.1%');
     // Verify AAG correction: high PCR should reduce FF
     const ffr3=freeFracRefined(2.0,0); // no inflammation → albF=2, aag=1/(1+0)=1 → FF=6.0
     const ffr4=freeFracRefined(2.0,15); // high inflammation → aag=1/(1+0.15*ln(16))≈0.706 → FF≈4.24
-    console.assert(ffr3>ffr4,'AAG correction: high PCR → lower FF');
-    console.assert(Math.abs(ffr3-6.0)<0.1,'FFref no inflam should be ~6.0%');
+    check(ffr3>ffr4,'AAG correction: high PCR → lower FF');
+    check(Math.abs(ffr3-6.0)<0.1,'FFref no inflam should be ~6.0%');
     // Floor test: extreme PCR (100 mg/dL) → aag=1/(1+0.15*ln(101))≈0.591 but floor=0.45 not hit
-    const ffr5=freeFracRefined(4.0,100); console.assert(ffr5>1.7,'FFref extreme PCR still >1.7%');
+    const ffr5=freeFracRefined(4.0,100); check(ffr5>1.7,'FFref extreme PCR still >1.7%');
     // Very extreme: Alb 4, PCR 10000 → aag=1/(1+0.15*ln(10001))=1/(1+1.38)≈0.42 → floor 0.45 → FF=1.35
-    const ffr6=freeFracRefined(4.0,10000); console.assert(Math.abs(ffr6-1.35)<0.1,'FFref floor at 0.45');
+    const ffr6=freeFracRefined(4.0,10000); check(Math.abs(ffr6-1.35)<0.1,'FFref floor at 0.45');
     // BMI
-    const bmi=calcBMI(100,170); console.assert(bmi>34&&bmi<36,'BMI 100kg/170cm');
-    const ibw=calcIBW(170,'M'); console.assert(ibw>65&&ibw<70,'IBW male 170cm');
+    const bmi=calcBMI(100,170); check(bmi>34&&bmi<36,'BMI 100kg/170cm');
+    const ibw=calcIBW(170,'M'); check(ibw>65&&ibw<70,'IBW male 170cm');
     // MIRA v2 max
     // peso=130, talla=160 → BMI=50.8 (≥40 → +1), age=70 (≥65 → +1), pcr in mg/dL
     // +2 for norepiDose>0.5 [ref 33], +3 for AKI/renal [ref 8,34]
     const maxData={mlh:50,midaMg:120,midaMl:100,horas:100,alb:1.5,child:'C',cyp:'strong',creat:5,pcr:20,temp:34,norepiDose:1.0,aki:'hd',renalBase:'normal'};
     const maxMira=calcMIRA(maxData,130,70,'M',160);
-    console.assert(maxMira===23,'MIRA max should be 23, got '+maxMira);
+    check(maxMira===23,'MIRA max should be 23, got '+maxMira);
     // Verify AKI affects MIRA
     const dataNoAki={mlh:10,midaMg:120,midaMl:100,horas:24,alb:3.0,child:'N',cyp:'none',creat:1,pcr:5,temp:37,norepiDose:0,aki:'no',renalBase:'normal'};
     const dataAki={mlh:10,midaMg:120,midaMl:100,horas:24,alb:3.0,child:'N',cyp:'none',creat:1,pcr:5,temp:37,norepiDose:0,aki:'kdigo3',renalBase:'normal'};
     const miraNoAki=calcMIRA(dataNoAki,70,40,'M',170);
     const miraAki=calcMIRA(dataAki,70,40,'M',170);
-    console.assert(miraAki>miraNoAki,'MIRA with AKI KDIGO3 should be higher');
-    console.assert(miraAki-miraNoAki===3,'AKI KDIGO3 should add 3 to MIRA, got '+(miraAki-miraNoAki));
+    check(miraAki>miraNoAki,'MIRA with AKI KDIGO3 should be higher');
+    check(miraAki-miraNoAki===3,'AKI KDIGO3 should add 3 to MIRA, got '+(miraAki-miraNoAki));
     // Verify vasopressor affects IRAM
     const dataNoVaso={mlh:10,midaMg:120,midaMl:100,horas:24,alb:3.0,pcr:5,child:'N',temp:37,norepiDose:0,aki:'no',renalBase:'normal'};
     const dataVaso={mlh:10,midaMg:120,midaMl:100,horas:24,alb:3.0,pcr:5,child:'N',temp:37,norepiDose:0.6,aki:'no',renalBase:'normal'};
     const iramNoV=calcIRAM(dataNoVaso,70,170,'M'), iramV=calcIRAM(dataVaso,70,170,'M');
-    console.assert(iramV>iramNoV,'IRAM with NAd>0.5 should be higher');
-    console.assert(Math.abs(iramV/iramNoV-1.4)<0.01,'IRAM NAd factor should be 1.4x');
+    check(iramV>iramNoV,'IRAM with NAd>0.5 should be higher');
+    check(Math.abs(iramV/iramNoV-1.4)<0.01,'IRAM NAd factor should be 1.4x');
     // Verify AKI affects IRAM
     const iramNoAki=calcIRAM(dataNoVaso,70,170,'M');
     const dataRenalIram={mlh:10,midaMg:120,midaMl:100,horas:24,alb:3.0,pcr:5,child:'N',temp:37,norepiDose:0,aki:'hd',renalBase:'normal'};
     const iramAki=calcIRAM(dataRenalIram,70,170,'M');
-    console.assert(iramAki>iramNoAki,'IRAM with AKI HD should be higher');
-    console.assert(Math.abs(iramAki/iramNoAki-1.6)<0.01,'IRAM AKI HD factor should be 1.6x, got '+(iramAki/iramNoAki).toFixed(2));
-    console.log('✓ All self-tests passed');
-  }catch(e){console.error('Self-test error:',e);}
+    check(iramAki>iramNoAki,'IRAM with AKI HD should be higher');
+    check(Math.abs(iramAki/iramNoAki-1.6)<0.01,'IRAM AKI HD factor should be 1.6x, got '+(iramAki/iramNoAki).toFixed(2));
+    // El listado y el detalle deben dar lo mismo que el puntaje guardado
+    const sp={renalBase:'erc'}, sd={mlh:10,midaMg:120,midaMl:100,horas:24,alb:3,child:'N',cyp:'none',creat:1,pcr:5,temp:37,norepiDose:0.6,aki:'kdigo2'};
+    check(calcMIRA(scoreDataFromRecord(sp,sd),70,40,'M',170)===calcMIRA({...sd,renalBase:'erc'},70,40,'M',170),'MIRA recalculado = guardado');
+    // Exposición: 5 registros de 24 h = 120 h; editar el primero rehace los siguientes
+    const ep={peso:70,talla:170,sexo:'M',edad:40,days:[1,2,3,4,5].map(n=>({diaArm:n,turno:'manana',fechaHora:`2026-01-0${n}T08:00`,horasModo:'registro',mlh:10,midaMg:120,midaMl:100,horas:24,acum:4,alb:3,pcr:5,creat:1,child:'N',cyp:'none',temp:37}))};
+    recomputePatientDerivedFields(ep);
+    check(ep.days[4].midaHoursTotal===120&&ep.days[4].acumTotal===20,'Exposición acumulada 120 h / 20 mg/kg');
+    check(ep.days[4].mira-ep.days[0].mira===5,'MIRA suma por horas y carga acumuladas: '+(ep.days[4].mira-ep.days[0].mira));
+    const eEd=exposureForDraft(ep,{...ep.days[1],horas:12,acum:2},1);
+    check(eEd.horas===36&&eEd.carga===6&&eEd.desdePrevio===24,'Edición no suma registros posteriores');
+    // Renal: el peor criterio
+    const ren=(creat,aki,renalBase)=>calcMIRA({...dataNoAki,creat,aki,renalBase},70,50,'M',170)-calcMIRA(dataNoAki,70,50,'M',170);
+    check(JSON.stringify([ren(4,'no','normal'),ren(4,'kdigo1','normal'),ren(4,'no','erc'),ren(4,'kdigo2','erc'),ren(4,'kdigo3','normal'),ren(1,'kdigo1','normal'),ren(1.7,'no','normal'),ren(1,'no','erc-hd')])==='[2,2,2,2,3,1,1,3]','MIRA renal = peor criterio');
+    // Faltantes: se informan, no pasan por normales
+    const full={alb:3,temp:37,child:'N',cyp:'none',creat:1,aki:'no',renalBase:'normal'};
+    check(miraMissing(full).length===0,'Completo sin faltantes');
+    check(miraMissing({}).length===7,'Vacío: 7 faltantes');
+    check(miraMissing({...full,aki:'hd',creat:null,renalBase:'nd'}).length===0,'En diálisis la creatinina no cambia el puntaje');
+    // SOFA-2, bordes de la Tabla 2 (Ranzani 2025)
+    const eq=(got,exp,m)=>check(JSON.stringify(got)===JSON.stringify(exp),`SOFA-2 ${m}: ${JSON.stringify(got)}`);
+    eq([301,300,226,225,151,150,76,75].map(v=>sofa2Resp({pao2:v,fio2:100,support:'vm'}).score),[0,1,1,2,2,3,3,4],'P/F');
+    eq(sofa2Resp({pao2:60,fio2:100,support:'no'}).score,2,'resp sin soporte max 2');
+    eq([301,300,250,200,120].map(v=>sofa2Resp({spo2:90,fio2:9000/v,support:'vm'}).score),[0,1,2,3,4],'S/F');
+    eq(sofa2Resp({spo2:99,fio2:40,support:'vm'}).score,null,'SpO2 >=98 no usable');
+    eq([1.2,1.3,3,3.1,6,6.1,12,12.1].map(sofa2Liver),[0,1,1,2,2,3,3,4],'higado');
+    eq([151,150,100,80,50].map(sofa2Coag),[0,1,2,3,4],'plaquetas');
+    eq([15,14,13,12,9,8,6,5,3].map(v=>sofa2Neuro(v,false)),[0,1,1,2,2,3,3,4,4],'GCS');
+    eq([1.2,2,3.5,3.6].map(v=>sofa2Renal({creat:v,uo:null})),[0,1,2,3],'creatinina');
+    eq([sofa2Renal({uo:0.4}),sofa2Renal({uo:0.2}),sofa2Renal({rrt:true}),sofa2Renal({uo:null})],[2,3,4,null],'diuresis/RRT');
+    eq([[0.2,0],[0.2,1],[0.4,0],[0.4,1],[0.41,0],[0,1]].map(([n,o])=>sofa2Cardio({norepi:n,vasopressin:o})),[2,3,3,4,4,2],'vasopresores');
+    eq([sofa2Cardio({pam:69}),sofa2Cardio({pam:70}),sofa2Cardio({})],[1,0,null],'PAM');
+    check(nowDateStr(new Date(2026,0,5,23,30))==='2026-01-05','Fecha local de noche');
+    if(!fails.length) console.log('✓ All self-tests passed');
+  }catch(e){fails.push(String(e));console.error('Self-test error:',e);}
+  return fails;
 }
 
 // =====================================================
